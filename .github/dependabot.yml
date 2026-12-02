@@ -1,0 +1,16 @@
+# Keeps GitHub Actions versions current and consistent across workflows.
+# Third-party actions are pinned to commit SHAs with the version in a trailing
+# comment; Dependabot updates both. Its pull requests change .github/, so the
+# "Exception approval" check needs a docs maintainer to approve them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: ci

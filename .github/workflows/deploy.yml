@@ -14,6 +14,7 @@ on:
       - '.husky/**'
       - '.vscode/**'
       - '.github/CODEOWNERS'
+      - '.github/dependabot.yml'
       - '.github/SKILL.md'
       - '.github/docs-maintainers.txt'
       - '.github/pages-setup.md'
@@ -23,6 +24,7 @@ on:
       - '.github/workflows/docs-quality.yml'
       - '.github/workflows/link-check-scheduled.yml'
       - '.github/workflows/preview.yml'
+      - '.github/workflows/workflow-lint.yml'
       - 'scripts/docs-quality/**'
       - '.lycheeignore'
       - 'lychee.toml'
@@ -50,12 +52,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -87,7 +89,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Check out source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Download site artifact
         uses: actions/download-artifact@v8

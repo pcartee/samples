@@ -20,10 +20,13 @@ host_concurrency = 2
 # 429 means "slow down", not "broken".
 accept = ["100..=103", "200..=299", "429"]
 
-# Reuse results from the last day. Failed checks aren't cached, so a link that
-# was down earlier is always rechecked.
+# Reuse successful results for up to a week. Pull request runs restore the
+# cache that the weekly scan saves, so a shorter age would leave it stale for
+# most of the week. The weekly scan itself passes --max-cache-age 1d (see
+# scripts/docs-quality/links.mjs), so it still rechecks every link. Failed
+# checks aren't cached, so a link that was down earlier is always rechecked.
 cache = true
-max_cache_age = "1d"
+max_cache_age = "7d"
 cache_exclude_status = ["400..=599"]
 
 user_agent = "Mozilla/5.0 (compatible; docs-link-check; +https://lychee.cli.rs)"

@@ -16,6 +16,7 @@
     "prepare": "husky",
     "lint:docs": "node scripts/docs-quality/check.mjs --base origin/main",
     "lint:docs:all": "node scripts/docs-quality/check.mjs --all",
+    "lint:workflows": "node scripts/docs-quality/actionlint.mjs",
     "check:links": "docusaurus build && node --no-warnings scripts/docs-quality/links.mjs internal",
     "check:links:external": "node scripts/docs-quality/links.mjs external --base origin/main"
   },

@@ -34,7 +34,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check out pull request
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
@@ -68,9 +68,9 @@ jobs:
       # Installed only when there are docs to review and the token is set.
       - name: Set up Node.js
         if: steps.changed.outputs.has_files == 'true' && steps.copilot-token.outputs.configured == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: 24
 
       - name: Install GitHub Copilot CLI
         if: steps.changed.outputs.has_files == 'true' && steps.copilot-token.outputs.configured == 'true'
@@ -90,7 +90,7 @@ jobs:
 
       - name: Post or update AI review comment
         if: steps.changed.outputs.has_files == 'true' && steps.copilot-token.outputs.configured == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           REVIEW_FILE: ${{ steps.review.outputs.review_file }}
         with:
