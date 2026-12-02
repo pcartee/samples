@@ -4,14 +4,50 @@ on:
   push:
     branches:
       - main
+    # Changes that don't affect the built site don't rebuild or redeploy it.
+    paths-ignore:
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'llm.txt'
+      - 'process_style_guide.py'
+      - 'docs-review/**'
+      - '.husky/**'
+      - '.vscode/**'
+      - '.github/CODEOWNERS'
+      - '.github/SKILL.md'
+      - '.github/docs-maintainers.txt'
+      - '.github/pages-setup.md'
+      - '.github/scripts/doc_review.py'
+      - '.github/workflows/doc-review.yml'
+      - '.github/workflows/docs-exception-approval.yml'
+      - '.github/workflows/docs-quality.yml'
+      - '.github/workflows/link-check-scheduled.yml'
+      - '.github/workflows/preview.yml'
+      - 'scripts/docs-quality/**'
+      - '.lycheeignore'
+      - 'lychee.toml'
+      - '.vale.ini'
+      - 'cspell.json'
+      - '.markdownlint.json'
+      - '.markdownlint-cli2.jsonc'
+      - '.markdownlint/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Runs one at a time, in push order. If several pushes land while a deploy is
+# running, GitHub keeps only the newest one waiting and cancels the older
+# waiting runs, so intermediate commits aren't built. Because runs never
+# overlap, the last deploy is always the newest site-affecting commit.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v5
@@ -42,16 +78,16 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
+    # Shared with the PR preview jobs so only one job writes to gh-pages at a time.
     concurrency:
       group: gh-pages-publish
       cancel-in-progress: false
     steps:
-      - name: Check out main
+      - name: Check out source
         uses: actions/checkout@v5
-        with:
-          ref: main
 
       - name: Download site artifact
         uses: actions/download-artifact@v8
@@ -59,23 +95,6 @@ jobs:
           name: production-site
           path: build/
 
-      - name: Check whether this build is current
-        id: freshness
-        env:
-          BUILD_SHA: ${{ github.sha }}
-        run: |
-          if [[ "$(git rev-parse HEAD)" == "$BUILD_SHA" ]]; then
-            echo "current=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Production branch advanced after this build; skipping stale artifact."
-            echo "current=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Configure Git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
+      # deploy-pages.sh sets the bot's Git identity in its own worktree.
       - name: Publish site and retain PR previews
-        if: steps.freshness.outputs.current == 'true'
         run: bash .github/scripts/deploy-pages.sh

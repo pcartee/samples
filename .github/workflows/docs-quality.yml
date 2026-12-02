@@ -9,7 +9,13 @@ name: Docs quality
 #
 # There's deliberately no `paths:` filter. A required check that never starts
 # stays "Expected" forever and blocks the merge, so each job runs on every pull
-# request and finishes quickly when no docs changed.
+# request. Each job's first step looks at which files changed and skips the
+# install and check steps when nothing it covers changed, so the job still
+# reports success quickly. Manual runs (workflow_dispatch) always run every step.
+#
+# The "Internal links" job builds the site with the pull request preview
+# baseUrl, and the "Deploy preview" job publishes that same build, so each pull
+# request builds the site once. Closed previews are removed by preview.yml.
 
 on:
   pull_request:
@@ -36,16 +42,29 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Find changed files
+        id: changes
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]] || ! git diff --quiet HEAD^1 HEAD -- docs .lycheeignore; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in docs/ or .lycheeignore, so there's nothing to check."
+          fi
+
       - name: Set up Node.js
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
       - name: Install dependencies
+        if: steps.changes.outputs.relevant == 'true'
         run: npm ci
 
       - name: Cache pinned tools and Vale styles
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -54,48 +73,129 @@ jobs:
           key: docs-tools-${{ runner.os }}-${{ hashFiles('scripts/docs-quality/install-tools.mjs', '.vale.ini') }}
 
       - name: Install Vale and lychee (pinned, checksum-verified)
+        if: steps.changes.outputs.relevant == 'true'
         run: node scripts/docs-quality/setup.mjs
 
       - name: Check added and changed lines
+        if: steps.changes.outputs.relevant == 'true'
         run: node scripts/docs-quality/check.mjs --base HEAD^1
 
   internal-links:
     name: Internal links
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      built: ${{ steps.changes.outputs.relevant }}
+    env:
+      # Builds with the preview baseUrl (/<repo>/pr-preview/pr-<N>/) so the
+      # same build can be published as the pull request preview. links.mjs
+      # reads this baseUrl from docusaurus.config.js. Empty on manual runs,
+      # which build with the production baseUrl.
+      PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
       - name: Check out pull request
         uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           persist-credentials: false
 
+      - name: Find changed files
+        id: changes
+        run: |
+          site_paths=(docs src static docusaurus.config.js sidebars.js package.json package-lock.json .npmrc scripts/docs-quality .github/workflows/docs-quality.yml)
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]] || ! git diff --quiet HEAD^1 HEAD -- "${site_paths[@]}"; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+            echo "No changes that affect the built site, so there's nothing to check."
+          fi
+
       - name: Set up Node.js
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
       - name: Install dependencies
+        if: steps.changes.outputs.relevant == 'true'
         run: npm ci
 
       - name: Cache pinned tools
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/cache@v6
         with:
           path: .tools
           key: docs-lychee-${{ runner.os }}-${{ hashFiles('scripts/docs-quality/install-tools.mjs') }}
 
       - name: Install lychee (pinned, checksum-verified)
+        if: steps.changes.outputs.relevant == 'true'
         run: node scripts/docs-quality/install-tools.mjs lychee
 
       # Docusaurus fails the build on broken page links, anchors, Markdown file
       # links, and images (see docusaurus.config.js).
       - name: Build site
+        if: steps.changes.outputs.relevant == 'true'
         run: npm run build
 
       # Then lychee checks every link, image, and anchor in the built HTML
       # offline, which also covers raw HTML and static file links.
       - name: Check links in the built site
+        if: steps.changes.outputs.relevant == 'true'
         run: node --no-warnings scripts/docs-quality/links.mjs internal
+
+      - name: Upload preview artifact
+        if: steps.changes.outputs.relevant == 'true' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-preview-${{ github.event.pull_request.number }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy-preview:
+    name: Deploy preview
+    needs: internal-links
+    # Only same-repository pull requests from trusted contributors get a
+    # preview; fork content is untrusted and this job can write to gh-pages.
+    if: >-
+      github.event_name == 'pull_request' &&
+      needs.internal-links.outputs.built == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: gh-pages-publish
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Download preview artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: pr-preview-${{ github.event.pull_request.number }}
+          path: build/
+
+      - name: Publish PR preview
+        uses: JamesIves/github-pages-deploy-action@v4.8.0
+        with:
+          folder: ./build
+          branch: gh-pages
+          target-folder: pr-preview/pr-${{ github.event.pull_request.number }}
+          force: false
+
+      - name: Comment with PR preview link
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          header: pr-preview
+          message: |
+            🚀 Preview for this pull request:
+            https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}/
 
   external-links:
     name: External links
@@ -108,18 +208,31 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Find changed files
+        id: changes
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]] || ! git diff --quiet HEAD^1 HEAD -- docs; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in docs/, so there are no external links to check."
+          fi
+
       - name: Cache pinned tools
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/cache@v6
         with:
           path: .tools
           key: docs-lychee-${{ runner.os }}-${{ hashFiles('scripts/docs-quality/install-tools.mjs') }}
 
       - name: Install lychee (pinned, checksum-verified)
+        if: steps.changes.outputs.relevant == 'true'
         run: node scripts/docs-quality/install-tools.mjs lychee
 
       # Successful results are reused for a day (see lychee.toml), which cuts
       # requests to external sites and the chance of rate limiting.
       - name: Restore link check cache
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/cache@v6
         with:
           path: .lycheecache
@@ -127,6 +240,7 @@ jobs:
           restore-keys: lychee-cache-
 
       - name: Check web links in changed docs files
+        if: steps.changes.outputs.relevant == 'true'
         env:
           # Raises the GitHub API rate limit for github.com links.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

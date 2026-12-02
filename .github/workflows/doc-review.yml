@@ -8,13 +8,16 @@ on:
     paths:
       - 'docs/**/*.md'
       - 'docs/**/*.mdx'
-      - 'docs/*.md'
-      - 'docs/*.mdx'
       - '.github/workflows/doc-review.yml'
       - '.github/scripts/doc_review.py'
 
 permissions:
   contents: read
+
+# A new push replaces a review that's still running for the same pull request.
+concurrency:
+  group: doc-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   ai-review:
@@ -42,14 +45,6 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install GitHub Copilot CLI
-        run: npm install --global @github/copilot@1.0.101
-
       - name: Find changed documentation
         id: changed
         env:
@@ -69,6 +64,17 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
             echo "::warning::AI documentation review skipped: configure COPILOT_GITHUB_TOKEN with the Copilot Requests permission."
           fi
+
+      # Installed only when there are docs to review and the token is set.
+      - name: Set up Node.js
+        if: steps.changed.outputs.has_files == 'true' && steps.copilot-token.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install GitHub Copilot CLI
+        if: steps.changed.outputs.has_files == 'true' && steps.copilot-token.outputs.configured == 'true'
+        run: npm install --global @github/copilot@1.0.101
 
       - name: Generate AI review
         id: review
