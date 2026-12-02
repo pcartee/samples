@@ -15,7 +15,10 @@
 /.markdownlint-cli2.jsonc     @pcartee
 /.markdownlint/               @pcartee
 /cspell.json                  @pcartee
+/docs-review/docs-terms.txt   @pcartee
 /lychee.toml                  @pcartee
 /.lycheeignore                @pcartee
 /docusaurus.config.js         @pcartee
 /package.json                 @pcartee
+/package-lock.json            @pcartee
+/.npmrc                       @pcartee

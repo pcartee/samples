@@ -7,7 +7,7 @@ Every change to the docs goes through automated checks for style, spelling, Mark
 | Where | When | What it checks |
 |---|---|---|
 | VS Code | As you type | Style, spelling, and Markdown on the whole file |
-| Pre-commit hook | When you commit | Style, spelling, Markdown, and exception comments on the lines you staged |
+| Pre-commit hook | When you commit | Style, spelling, Markdown, front matter, and exception comments on the lines you staged |
 | Pull request | On every push | All of the above on the lines you added or changed, plus internal and external links |
 
 Only lines you add or change can fail a check. Existing issues elsewhere in a file don't block your work, though VS Code still shows them.
@@ -64,13 +64,19 @@ If the word is misspelled, fix it. If it's a correct product name, acronym, or t
 
 The rule settings are in [.markdownlint.json](.markdownlint.json).
 
+#### Front matter
+
+Every page needs `title`, `description`, `author`, and `date` in its front matter, and the date must be an ISO date such as `date: "2026-01-31"`. Two pages can't share a `uid` or an absolute `slug` (one that starts with `/`). Files and folders whose names start with `_`, such as `docs/_includes/`, are partials and aren't checked.
+
+A missing field is reported only when you add the page or change its front matter.
+
 #### Links
 
 | Check | What it checks | When |
 |---|---|---|
 | Internal links | Every page link, anchor (`#heading`), and image in the built site. Docusaurus fails the build on a broken link, then lychee rechecks the HTML offline. | Every pull request, across the whole site |
-| External links | Web links in the files your pull request changes. It retries, waits up to 30 seconds, and reuses successful results for a day, so a brief outage doesn't block you. | Every pull request |
-| Weekly scan | Every web link in the docs. Failures open a GitHub issue labeled `broken-links` instead of blocking anyone. | Mondays |
+| External links | Web links in the files your pull request changes. It retries, waits up to 30 seconds, and reuses successful results for up to a week, so a brief outage doesn't block you. | Every pull request |
+| Weekly scan | Every web link in the docs, rechecking anything not checked in the last day. Failures open a GitHub issue labeled `broken-links` instead of blocking anyone. | Mondays |
 
 If an external link fails, open it in a browser. If it's broken, fix or remove it. If it works in a browser but the check can't reach it (for example, a site that blocks automated requests), [request a link exclusion](#exclude-a-link-from-checks).
 
@@ -84,6 +90,8 @@ To add a term:
 - Open `docs-review/docs-terms.txt` and add the term on its own line, spelled and capitalized as it should appear. Lines that start with `#` are comments.
 
 Add each form that appears in the docs, such as `TEE` and `TEEs`. Commit the change with your docs change.
+
+A new term passes the spelling check everywhere, so it counts as an exception: the **Exception approval** check stays red until a docs maintainer approves your latest commit. Changes to the checks themselves, `package.json`, `package-lock.json`, `.npmrc`, and anything under `.github/` need the same approval.
 
 ### Request a rule exception
 
@@ -141,10 +149,11 @@ Make the pattern as narrow as you can. Changes to `.lycheeignore` need maintaine
 
 | Command | What it does |
 |---|---|
-| `npm run lint:docs` | Style, spelling, Markdown, and exception checks on lines changed since `origin/main` (same as the pull request check) |
+| `npm run lint:docs` | Style, spelling, Markdown, front matter, and exception checks on lines changed since `origin/main` (same as the pull request check) |
 | `npm run check:links` | Builds the site and checks all internal links and anchors |
 | `npm run check:links:external` | Checks web links in files changed since `origin/main` |
 | `npm run lint:docs:all` | Every check on every line of every doc. Use it to plan cleanup, not as a gate. |
+| `npm run lint:workflows` | Runs actionlint, with shellcheck for `run:` scripts, on `.github/workflows` (same as the **Workflow lint** pull request check). Installs the pinned actionlint and shellcheck the first time. |
 
 Run `git fetch origin` first so `origin/main` is current.
 

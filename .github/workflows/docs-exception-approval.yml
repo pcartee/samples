@@ -5,7 +5,9 @@ name: Docs exception approval
 # Passes immediately unless the pull request:
 #   - adds or changes an inline suppression comment in docs/ (vale,
 #     markdownlint, or cspell), or
-#   - changes .lycheeignore or any docs quality config or script.
+#   - changes .lycheeignore, the docs terms list, any docs quality config or
+#     script, the npm dependencies, or anything under .github/ (workflows,
+#     their scripts, CODEOWNERS, the maintainer list, and Dependabot settings).
 # In that case it passes only after a docs maintainer approves the pull
 # request's latest commit. Maintainers are listed in
 # .github/docs-maintainers.txt, read from the base branch so a pull request
@@ -47,13 +49,17 @@ jobs:
             const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number });
 
             // Files whose changes can weaken the checks or add exceptions.
+            // A word added to docs-terms.txt passes cspell everywhere, so it's a
+            // spelling exception. package*.json and .npmrc set the cspell and
+            // markdownlint versions and the pre-commit hook. .github/ holds every
+            // workflow and the scripts they run.
             const policyPaths = [
               '.lycheeignore', 'lychee.toml', '.vale.ini', '.vale/', 'cspell.json',
+              'docs-review/docs-terms.txt',
               '.markdownlint.json', '.markdownlint-cli2.jsonc', '.markdownlint/',
-              'scripts/docs-quality/', '.husky/', '.github/CODEOWNERS',
-              '.github/docs-maintainers.txt', '.github/workflows/docs-quality.yml',
-              '.github/workflows/docs-exception-approval.yml',
-              '.github/workflows/link-check-scheduled.yml',
+              'scripts/docs-quality/', '.husky/',
+              'package.json', 'package-lock.json', '.npmrc',
+              '.github/',
             ];
             const isPolicyFile = (name) => policyPaths.some((p) => p.endsWith('/') ? name.startsWith(p) : name === p);
             const isDoc = (name) => name.startsWith('docs/') && /\.mdx?$/i.test(name);

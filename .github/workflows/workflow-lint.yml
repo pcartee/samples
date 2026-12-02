@@ -1,0 +1,46 @@
+name: Workflow lint
+
+# Runs actionlint on the workflows when a pull request changes them, to catch
+# expression, path, and shell mistakes before merge. actionlint checks each
+# `run:` script with the pinned shellcheck, not the runner's copy. This isn't
+# a required check, so the paths filter is safe: required checks can't have
+# one (see docs-quality.yml).
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/docs-quality/actionlint.mjs'
+      - 'scripts/docs-quality/install-tools.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  actionlint:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Cache pinned tools
+        uses: actions/cache@v6
+        with:
+          path: .tools
+          key: docs-actionlint-${{ runner.os }}-${{ hashFiles('scripts/docs-quality/install-tools.mjs') }}
+
+      # The -format template prints GitHub annotations, so problems show
+      # on the changed lines in the pull request.
+      - name: Lint workflows (pinned, checksum-verified actionlint and shellcheck)
+        env:
+          ANNOTATION_FORMAT: '{{range $err := .}}::error file={{$err.Filepath}},line={{$err.Line}},col={{$err.Column}}::{{$err.Message}}%0A```%0A{{replace $err.Snippet "\\n" "%0A"}}%0A```\n{{end}}'
+        run: node scripts/docs-quality/actionlint.mjs -format "$ANNOTATION_FORMAT"

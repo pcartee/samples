@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Runs Vale, markdownlint, cspell, and the suppression-policy check on docs
-// content and reports only findings on lines you added or changed.
+// Runs Vale, markdownlint, cspell, the suppression-policy check, and the
+// front matter check on docs content and reports only findings on lines you
+// added or changed.
 //
 // The pre-commit hook, CI, and the npm scripts all call this one script, so
 // every environment applies the same tools, versions, and filtering.
@@ -10,7 +11,7 @@
 //   node scripts/docs-quality/check.mjs --staged [files...]  Staged lines (pre-commit hook)
 //   node scripts/docs-quality/check.mjs --all                Every line in every doc (baseline counts)
 // Options:
-//   --checks vale,markdownlint,cspell,suppressions   Run a subset of checks
+//   --checks vale,markdownlint,cspell,suppressions,frontmatter   Run a subset of checks
 //   --json <file>                                    Also write findings and counts as JSON
 
 import { execFileSync } from 'node:child_process';
@@ -24,7 +25,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DOC_DIRS = ['docs'];
 const DOC_FILE = /\.mdx?$/i;
 const LINK_IGNORE_FILE = '.lycheeignore';
-const ALL_CHECKS = ['vale', 'markdownlint', 'cspell', 'suppressions'];
+const ALL_CHECKS = ['vale', 'markdownlint', 'cspell', 'suppressions', 'frontmatter'];
 
 // ---------------------------------------------------------------------------
 // Arguments
@@ -253,6 +254,81 @@ function checkSuppressions(file, lines) {
   return findings;
 }
 
+// Front matter: every page needs these fields, with the date in ISO format,
+// and no two pages can share a uid or an absolute slug. Files and folders
+// whose names start with _ are partials, not pages, so they're skipped.
+// (Docusaurus scopes `id` to its folder, so repeated ids are allowed.)
+const FRONT_MATTER_REQUIRED = ['title', 'description', 'author', 'date'];
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isPartial = (file) => file.split('/').some((part) => part.startsWith('_'));
+
+// Returns null when the file doesn't start with a front matter block.
+// Otherwise { fields: Map<key, { value, line }>, end } where end is the line
+// number of the closing --- (or the last line when it's never closed).
+function readFrontMatter(file) {
+  const lines = readFileSync(join(ROOT, file), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+  if (lines[0].trim() !== '---') return null;
+  const close = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+  const end = close === -1 ? lines.length : close + 1;
+  const fields = new Map();
+  for (let i = 1; i < end - 1; i += 1) {
+    const match = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(lines[i]);
+    if (match) fields.set(match[1], { value: match[2].trim().replace(/^(['"])(.*)\1$/, '$2').trim(), line: i + 1 });
+  }
+  return { fields, end, closed: close !== -1 };
+}
+
+// uid and absolute slug -> pages that use them, across every page in docs/.
+let frontMatterIndex = null;
+function uniqueValueIndex() {
+  if (frontMatterIndex) return frontMatterIndex;
+  frontMatterIndex = new Map();
+  for (const file of DOC_DIRS.flatMap((dir) => walkDocs(dir))) {
+    if (isPartial(file)) continue;
+    const fm = readFrontMatter(file);
+    if (!fm) continue;
+    for (const key of ['uid', 'slug']) {
+      const value = fm.fields.get(key)?.value;
+      if (!value || (key === 'slug' && !value.startsWith('/'))) continue;
+      const id = `${key}:${value}`;
+      if (!frontMatterIndex.has(id)) frontMatterIndex.set(id, []);
+      frontMatterIndex.get(id).push(file);
+    }
+  }
+  return frontMatterIndex;
+}
+
+function checkFrontMatter(file, lines) {
+  if (isPartial(file)) return [];
+  const findings = [];
+  const add = (line, rule, message) => findings.push({ file, line, column: 1, check: 'frontmatter', rule, message, severity: 'error' });
+  const fm = readFrontMatter(file);
+  if (!fm) {
+    add(1, 'missing-front-matter', `Start the page with a front matter block that sets ${FRONT_MATTER_REQUIRED.join(', ')}.`);
+    return findings;
+  }
+  if (!fm.closed) add(1, 'unclosed-front-matter', 'Close the front matter block with a --- line.');
+
+  // Report missing fields on the first changed front matter line, so editing
+  // the block surfaces them but unrelated edits elsewhere in the page don't.
+  const changedInBlock = lines ? [...lines].filter((n) => n <= fm.end).sort((a, b) => a - b)[0] : 1;
+  for (const key of FRONT_MATTER_REQUIRED) {
+    if (!fm.fields.get(key)?.value) add(changedInBlock ?? 1, 'missing-field', `Add a "${key}" field to the front matter.`);
+  }
+  const date = fm.fields.get('date');
+  if (date?.value && !ISO_DATE.test(date.value)) {
+    add(date.line, 'date-format', `Use an ISO date (YYYY-MM-DD), like date: "2026-01-31". Found "${date.value}".`);
+  }
+  const index = uniqueValueIndex();
+  for (const key of ['uid', 'slug']) {
+    const field = fm.fields.get(key);
+    if (!field?.value) continue;
+    const others = (index.get(`${key}:${field.value}`) || []).filter((f) => f !== file);
+    if (others.length) add(field.line, `duplicate-${key}`, `Another page already uses ${key} "${field.value}": ${others.join(', ')}.`);
+  }
+  return findings;
+}
+
 // ---------------------------------------------------------------------------
 // Reporting
 
@@ -279,6 +355,9 @@ async function main() {
     if (args.checks.includes('vale')) findings.push(...runVale(docFiles));
     if (args.checks.includes('markdownlint')) findings.push(...await runMarkdownlint(docFiles));
     if (args.checks.includes('cspell')) findings.push(...await runCspell(docFiles));
+    if (args.checks.includes('frontmatter')) {
+      for (const file of docFiles) findings.push(...checkFrontMatter(file, targets.get(file)));
+    }
   }
   if (args.checks.includes('suppressions')) {
     for (const [file, lines] of targets) findings.push(...checkSuppressions(file, lines));

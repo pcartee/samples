@@ -89,6 +89,9 @@ function external(args) {
   // --root-dir resolves root-relative paths like /img/x.png to local files,
   // which this web-only check skips (the internal check covers them).
   const lycheeArgs = ['--config', join(ROOT, 'lychee.toml'), '--root-dir', join(ROOT, 'static')];
+  // The full scan looks for links that broke since they were last checked, so
+  // it only reuses results from the last day, not lychee.toml's week.
+  if (args.includes('--all')) lycheeArgs.push('--max-cache-age', '1d');
   const reportIndex = args.indexOf('--report');
   if (reportIndex !== -1) lycheeArgs.push('--format', 'markdown', '--output', resolve(args[reportIndex + 1]));
   else lycheeArgs.push('--format', 'compact');
