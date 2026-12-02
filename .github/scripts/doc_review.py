@@ -52,11 +52,7 @@ def append_output(name: str, value: str) -> None:
 
 
 def emit_changed_files() -> None:
-    paths = changed_docs()
-    if any("\n" in path or "\r" in path for path in paths):
-        raise RuntimeError("A documentation path contains a newline and cannot be passed safely to the lint action.")
-    append_output("has_files", "true" if paths else "false")
-    append_output("globs", "\n".join(paths))
+    append_output("has_files", "true" if changed_docs() else "false")
 
 
 def get_diff(path: str) -> str:
