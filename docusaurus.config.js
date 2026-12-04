@@ -68,7 +68,7 @@ const config = {
         // Please change this to your repo.
         // Remove this to remove the "edit this page" links.
         routeBasePath: '/', // Serve the docs at the site's root
-      exclude: [
+        exclude: [
           '**/Include/**',
           '**/include-shared/**',
         ],
@@ -110,29 +110,37 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Community',
+            title: 'Writing Samples',
             items: [
               {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'Confidential Computing',
+                to: '/Confidential%20Computing/Concepts/concept-attestation-overview',
               },
               {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                label: 'Cybersecurity',
+                to: '/Cybersecurity/cybersec-api-overview',
+              },
+              {
+                label: 'Identity and Access Management',
+                to: '/reference/identity-router-api',
               },
             ],
           },
           {
-            title: 'More',
+            title: 'Connect',
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/pcartee',
+              },
+              {
+                label: 'LinkedIn',
+                href: 'https://www.linkedin.com/in/paul-cartee/',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Paul Cartee. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,

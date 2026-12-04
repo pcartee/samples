@@ -12,7 +12,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "setup": "npm install && node scripts/docs-quality/setup.mjs",
+    "setup": "npm ci && node scripts/docs-quality/setup.mjs",
     "prepare": "husky",
     "lint:docs": "node scripts/docs-quality/check.mjs --base origin/main",
     "lint:docs:all": "node scripts/docs-quality/check.mjs --all",
