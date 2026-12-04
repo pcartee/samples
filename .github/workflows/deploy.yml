@@ -9,7 +9,6 @@ on:
       - 'README.md'
       - 'CONTRIBUTING.md'
       - 'llm.txt'
-      - 'process_style_guide.py'
       - '.husky/**'
       - '.vscode/**'
       - '.github/CODEOWNERS'
