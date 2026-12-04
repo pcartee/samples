@@ -8,7 +8,7 @@
     "vale.valeCLI.config": "${workspaceFolder}/.vale.ini",
     "vale.valeCLI.minAlertLevel": "inherited",
 
-    // Spelling uses cspell.json, which reads docs-review/docs-terms.txt.
+    // Spelling uses cspell.json, which reads docs-terms.txt.
     // "Add to dictionary" in VS Code writes to docs-terms.txt.
     "cSpell.enableFiletypes": ["mdx"],
 

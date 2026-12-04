@@ -165,7 +165,7 @@ async function runCspell(files) {
       findings.push({
         file: rel(fileURLToPath(issue.uri)), line: issue.row, column: issue.col, check: 'cspell',
         rule: 'unknown-word',
-        message: `Unknown word "${issue.text}". If it's correct, add it to docs-review/docs-terms.txt.`,
+        message: `Unknown word "${issue.text}". If it's correct, add it to docs-terms.txt.`,
         severity: 'error',
       });
     },
@@ -244,7 +244,7 @@ function checkSuppressions(file, lines) {
       // cspell: only disable-next-line. Other directives affect a whole file or block.
       if (/^(?:cspell|spell-?checker)\s*:/i.test(body)) {
         if (!/^(?:cspell|spell-?checker)\s*:\s*disable-next-line$/i.test(body)) {
-          add(lineNumber, column, 'cspell-scope', 'Spelling exceptions must use <!-- cspell:disable-next-line -->. To accept a word everywhere, add it to docs-review/docs-terms.txt.');
+          add(lineNumber, column, 'cspell-scope', 'Spelling exceptions must use <!-- cspell:disable-next-line -->. To accept a word everywhere, add it to docs-terms.txt.');
         } else if (!hasReason) {
           add(lineNumber, column, 'reason-required', 'Add <!-- reason: ... --> (10+ characters) on the same line as the exception.');
         }
