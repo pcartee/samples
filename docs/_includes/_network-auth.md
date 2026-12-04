@@ -1,5 +1,3 @@
-### Configure network authentication
-
 Configure Windows to recognize and trust the Identity Router for network authentication and access.
 
 You must add the Identity Router to your Windows DNS Manager to enable it to perform IWA. To add the Identity Router to your DNS Manager on Windows Server 2003 - 2008, follow these instructions.
