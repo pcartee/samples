@@ -55,7 +55,7 @@ jobs:
             // workflow and the scripts they run.
             const policyPaths = [
               '.lycheeignore', 'lychee.toml', '.vale.ini', '.vale/', 'cspell.json',
-              'docs-review/docs-terms.txt',
+              'docs-terms.txt',
               '.markdownlint.json', '.markdownlint-cli2.jsonc', '.markdownlint/',
               'scripts/docs-quality/', '.husky/',
               'package.json', 'package-lock.json', '.npmrc',

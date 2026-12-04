@@ -6,7 +6,7 @@
   "dictionaryDefinitions": [
     {
       "name": "docs-terms",
-      "path": "./docs-review/docs-terms.txt",
+      "path": "./docs-terms.txt",
       "addWords": true
     }
   ],

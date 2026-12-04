@@ -1,5 +1,5 @@
 # Headings must use sentence case (Microsoft Writing Style Guide).
-# Terms in docs-review/docs-terms.txt are accepted as written, so product
+# Terms in docs-terms.txt are accepted as written, so product
 # names and acronyms can stay capitalized.
 extends: capitalization
 message: "Use sentence case for headings: '%s'."

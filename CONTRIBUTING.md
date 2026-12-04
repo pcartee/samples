@@ -49,7 +49,7 @@ Vale skips front matter, code blocks, inline code, URLs, and MDX `import` and `e
 
 #### Spelling (cspell)
 
-cspell flags words that aren't in its English dictionary or in the [docs terms list](docs-review/docs-terms.txt). It skips front matter, code blocks, inline code, URLs, and JSX tags.
+cspell flags words that aren't in its English dictionary or in the [docs terms list](docs-terms.txt). It skips front matter, code blocks, inline code, URLs, and JSX tags.
 
 If the word is misspelled, fix it. If it's a correct product name, acronym, or technical term, [add it to the terms list](#add-a-term-to-the-terms-list).
 
@@ -82,12 +82,12 @@ If an external link fails, open it in a browser. If it's broken, fix or remove i
 
 ### Add a term to the terms list
 
-[docs-review/docs-terms.txt](docs-review/docs-terms.txt) is the only custom word list. cspell, Vale, and VS Code all read it, so don't add words anywhere else.
+[docs-terms.txt](docs-terms.txt) is the only custom word list. cspell, Vale, and VS Code all read it, so don't add words anywhere else.
 
 To add a term:
 
 - In VS Code, select the underlined word, select **Quick Fix** (Ctrl+. or Cmd+.), and then select **Add: "word" to docs-terms**. Or:
-- Open `docs-review/docs-terms.txt` and add the term on its own line, spelled and capitalized as it should appear. Lines that start with `#` are comments.
+- Open `docs-terms.txt` and add the term on its own line, spelled and capitalized as it should appear. Lines that start with `#` are comments.
 
 Add each form that appears in the docs, such as `TEE` and `TEEs`. Commit the change with your docs change.
 
