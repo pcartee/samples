@@ -135,7 +135,7 @@ The *Portal* dialog displays with the **Default Portal** option selected.
 
 The *Custom Portal* textfields display.
 
-**Note**: In the *Edit Profile* dialog on the **Portal** tab, enter the end-user facing URLs for the portal page, i.e. "[https://portal.myco.com/login.jsp](https://portal.myco.com/login.jsp)", "[https://portal.myco.com/portal.jsp](https://portal.myco.com/portal.jsp)", etc... (rather than "[https://backendhostname/login.jsp](https://backendhostname/login.jsp)")
+**Note**: In the *Edit Profile* dialog on the **Portal** tab, enter the end-user facing URLs for the portal page, for example, `https://portal.example.com/login.jsp` and `https://portal.example.com/portal.jsp`, rather than internal host URLs such as `https://backend-host.example.com/login.jsp`.
 
 #### **Basic Custom Portal Configuration**
 

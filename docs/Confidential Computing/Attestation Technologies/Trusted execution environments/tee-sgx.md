@@ -36,8 +36,8 @@ processor must support the SGX Launch Control feature (sometimes called SGX
 Flexible Launch Control, or FLC), and FLC must be set to **unlocked** mode. On
 third-generation Xeon® Scalable Processors and newer CPUs, this is the default
 setting and cannot be changed. On older Xeon E processors, you can usually
-configure FLC in the BIOS. For more information, see [How to determine if a
-processor with SGX supports DCAP and FLC](https://www.company.com/content/www/us/en/support/articles/000057420/software/company-security-products.html).
+configure FLC in the BIOS. To check whether a processor supports DCAP and FLC,
+see the processor vendor's documentation.
 
 :::
 
@@ -62,8 +62,8 @@ processor with SGX supports DCAP and FLC](https://www.company.com/content/www/us
    service then applies its security policy and decides whether to trust the
    enclave.
 
-For more information, see [Provisioning Certification Service for ECDSA
-Attestation](https://www.company.com/content/www/us/en/developer/articles/technical/quote-verification-attestation-with-sgx-dcap.html).
+For more information about quote verification, see the processor vendor's
+documentation on ECDSA attestation with DCAP.
 
 This attestation flow requires more than SGX-capable hardware and an
 SGX-enabled workload. The following sections explain these requirements and how
@@ -71,9 +71,8 @@ they fit into your software and data center architecture.
 
 ## Provisioning certification
 
-SGX ECDSA attestation requires physical SGX-enabled hosts to access the [SGX
-Provisioning Certification
-Service](https://api.portal.trustedservices.company.com/provisioning-certification)
+SGX ECDSA attestation requires physical SGX-enabled hosts to access the SGX
+Provisioning Certification Service
 to provision certificates for attestation. Hosts can access this service
 directly, but most data centers use a caching service instead. The caching
 service provides a single point of contact for the SGX Provisioning

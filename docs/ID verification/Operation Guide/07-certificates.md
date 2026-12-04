@@ -22,7 +22,7 @@ If a customer uses a CA-signed certificate that uses an intermediate certificate
 
 To support encrypted transport of web traffic from the Identity Router to the end-user's browser a customer must supply a certificate. In most cases the preference is to have a certificate singed by a trusted Certificate Authority, such as Thwarte or Digicert. The Identity Router will also accept self-signed certificates, but the end-users' web-browsers may throw an "untrusted certificates" error.
 
-In most customer configurations the Identity Router will be serving content for multiple virtual domains, for instance sales.myco.com and internal.myco.com. There are two different types of certificates that we can use for this: wildcard certificates and Subject Alternative Name certificates.
+In most customer configurations the Identity Router will be serving content for multiple virtual domains, for instance `sales.example.com` and `internal.example.com`. You can use two types of certificates for this: wildcard certificates and Subject Alternative Name certificates.
 
 ## **Wildcard Certificate**
 

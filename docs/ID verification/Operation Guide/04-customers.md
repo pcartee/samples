@@ -228,11 +228,11 @@ If you use **Protect All Application Areas** to protect the entire portal web se
     :::note
     In the *Edit Profile* dialog on the **Portal** tab, enter the end-user-facing URLs for the portal page. For example:
 
-    `https://portal.myco.com/login.jsp`, `https://portal.myco.com/portal.jsp`
+    `https://portal.example.com/login.jsp`, `https://portal.example.com/portal.jsp`
 
     Do not enter backend URLs such as:
 
-    `https://backendhostname/login.jsp`
+    `https://backend-host.example.com/login.jsp`
     :::
 
 1. To configure a basic custom portal, complete these fields:

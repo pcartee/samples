@@ -1,159 +1,142 @@
 ---
 title: Supply buildout process
-author: jm_tobkin@apple.com
+author: pcartee
 date: "2026-04-14"
-description: End-to-end guide to SAFE approvals, CIBO supply allocation, DRC deployments, partial fulfillment, server returns, and the Flip the Bit decommissioning process.
+description: End-to-end guide to capacity request approvals, supply allocation, hardware deployments, partial fulfillment, server returns, and server decommissioning.
 sidebar_position: 4
 ---
 
-This document describes Apple's Supply Buildout Process for platform capacity requests. Use it as an instructional guide and workflow reference.
+This document describes the supply buildout process for platform capacity requests. Use it as an instructional guide and workflow reference.
 
-## SAFE approvals
+## Capacity request approvals
 
-Before building out supply, obtain an approved SAFE ticket.
+Before building out supply, get an approved capacity request ticket.
 
 - **Required approval chain:**
   - Line of business (LOB) review
   - Architect review
   - Security review
-  - CIBO review
+  - Supply Planning review
   - LOB leadership review
   - Finance controller review
   - Infrastructure leadership review
 
-- If the request exceeds $5 million, the Executive Supply/Demand Meeting must approve it on Wednesday.
+- If the request exceeds the executive-approval threshold, the weekly executive supply and demand meeting must also approve it.
 
-- After all seven approvals are obtained, the ticket can proceed to allocation and supply buildout.
+- After the ticket has all seven approvals, it can proceed to allocation and supply buildout.
 
 ## Supply review
 
-After a ticket is approved, determine whether CIBO supply can fulfill the request, whether a deployment is required, or whether a combination of supply and deployment will partially fulfill it.
-
-:::note
-The temporary workflow will be replaced by the approved workflow once it is finalized.
-:::
+After the ticket receives approval, decide how to fulfill it: from on-hand supply, with a new deployment, or with a combination of both.
 
 ## On-hand allocation
 
-The request must meet the following criteria to be fulfilled from CIBO supply:
+To fulfill a request from on-hand supply, the request must meet all of the following criteria:
 
-- **Configuration:** Standard Tomahawk (for example, KT or LN), Zurich (for example, MF or LV), or T1386 (MO, ML, and others)
-- **Network:** ISS-Denali or ISE-Denali
-- Sufficient supply is on hand to meet the requested quantity.
-- The request is for a U.S.-based, Apple-owned data center (for example, Reno or Maiden).
+- **Configuration:** One of the standard server configurations.
+- **Network:** The standard data center network fabric.
+- **Quantity:** Enough supply is on hand to meet the requested quantity.
+- **Location:** The request is for a company-owned data center.
 
 If the request meets these criteria:
 
 - Allocate the supply within 24 hours of ticket approval.
-- Add the assets to the JIRA ticket.
-- Update the aDB and PostgreSQL logs with the JIRA ticket ID and L fields.
+- Add the assets to the ticket.
+- Update the asset database with the ticket ID and allocation details.
 
-## DRC deployment
+## Hardware deployment
 
-You need a DRC deployment if the request requires a nonstandard configuration (for example, NetApp), network (for example, PIE/SDR), a specific location or rack, or a quantity that is not available in CIBO supply.
+You need a hardware deployment if the request requires a nonstandard configuration (for example, a storage appliance), a specialized network, a specific location or rack, or a quantity that on-hand supply can't meet.
 
 The following criteria determine who submits the deployment:
 
-- CIBO submits the deployment if the ticket includes a clearly defined bill of materials (BOM) for an Apple-owned data center (AoDC).
-- The SAFE requester or someone on their team submits the deployment if the request has a nonstandard BOM or is for a regional data center (RDC).
+- The Supply Planning team submits the deployment if the ticket includes a clearly defined bill of materials (BOM) for a company-owned data center.
+- The requester or someone on their team submits the deployment if the request has a nonstandard BOM or is for a regional or colocation data center.
 
-Submit deployments by end of day Monday to meet that week's DRC, which takes place on Thursday.
+The deployment review board meets weekly. Submit deployments by the published cutoff to make that week's review.
 
-- DRC Hardware Request Submission & Review SOP (internal link redacted)
-- aDB Deployment Request training video and hardware request page (internal link redacted)
+Fulfillment can take 8 to 12 weeks. The Infrastructure Provisioning team and the Supply Planning team jointly provide the estimated time of arrival (ETA). After the review board approves a deployment:
 
-Fulfillment can take 8 to 12 weeks. The Infrastructure Provisioning (IP) team and CIBO jointly provide the estimated time of arrival (ETA). After DRC approves a deployment:
-
-- CIBO adds a link to the DRC-approved aDB deployment.
-- The IP team emails CIBO and the aDB deployment requester when it completes the work.
-- CIBO adds the assets to the JIRA ticket.
-- CIBO updates the aDB and PostgreSQL logs with the JIRA ticket ID.
-- After deployment, automation sets the L field in aDB.
+- The Supply Planning team links the approved deployment to the ticket.
+- The Infrastructure Provisioning team emails the Supply Planning team and the requester when it completes the work.
+- The Supply Planning team adds the assets to the ticket.
+- The Supply Planning team updates the asset database with the ticket ID.
+- After deployment, automation updates the asset's allocation status.
 
 ## Partial allocation and deployment (not preferred; infrequent)
 
-The request must meet the same criteria as a CIBO deployment (standard configuration, network, and AoDC). Partial allocation and deployment might be necessary when CIBO does not have the requested quantity or required rack diversity. If CIBO supply can only partially fulfill the request:
+The request must meet the same criteria as an on-hand allocation (standard configuration, network, and company-owned data center). You might need a partial allocation and deployment when on-hand supply doesn't have the requested quantity or required rack diversity. If on-hand supply can fulfill only part of the request:
 
-- Allocate the available CIBO supply and add the assets to the ticket.
-- Update the aDB and PostgreSQL logs to reflect the allocation.
-- Submit the aDB deployment. The remaining work follows the DRC process.
+- Allocate the available supply and add the assets to the ticket.
+- Update the asset database to reflect the allocation.
+- Submit a deployment for the remainder. The remaining work follows the [hardware deployment](#hardware-deployment) process.
 
-## Server returns (to CIBO)
+## Server returns to on-hand supply
 
-Before returning a server to CIBO, confirm that it meets the following requirements:
+Before returning a server to on-hand supply, confirm that it meets the following requirements:
 
-- Useful life remains (see the depreciation schedule).
-- It has a standard configuration (Tomahawk, Zurich, or T1386).
-- ISS/ISE-Denali.
-- It is installed in a full rack.
+- It has useful life remaining (see the depreciation schedule).
+- It has a standard configuration.
+- It uses the standard network fabric.
+- It's installed in a full rack.
 
-If the asset was allocated and a logical build was started, revert those changes. Contact the Linux Platform Team for help with items 1–4, and the Service Delivery Team for item 5.
+If someone allocated the asset and started a logical build, revert those changes. Contact the platform team for help with steps 1 through 3, and the service delivery team for step 4.
 
 1. Wipe the Master Boot Record (MBR).
-1. Power down the hosts.
-1. Confirm that the asset tag is not listed in Verdad (internal link redacted).
-1. Do not modify the hostname; leave it in its raw state.
+2. Power down the hosts.
+3. Confirm that the host inventory system no longer lists the asset tag.
+4. Don't modify the hostname; leave it in its raw state.
 
-## Server returns (Flip the Bit in full racks only)
+## Server decommissioning (full racks only)
 
-### Prerequisites (SRE or asset owner)
+### Prerequisites for the asset owner
 
-To ensure Flip the Bit (FTB) succeeds, complete these prerequisites:
+To make sure decommissioning succeeds, complete these prerequisites:
 
-- Create a program name, or work with the project manager (PM) to create one, and associate all decommissioned assets in aDB.
+- Create a program name, or work with the project manager (PM) to create one, and associate all decommissioned assets with it in the asset database.
 - Forecast the decommission with the PM team.
 - Remove assets from production.
-- Disable monitoring so site teams do not receive WO/P1/P0 tickets.
-- Obtain the Decommissioner role in aDB (see the FAQ page for details).
-- Flip the bit in aDB (see [Initiating Flip the Bit](#initiating-flip-the-bit)).
+- Turn off monitoring so site teams don't receive alerts or tickets for the assets.
+- Get the decommissioner role in the asset database.
 - Update provisioning ownership (if applicable).
-- PXE boot assets with the latest magic-eraser image.
-- GIO teams should not use this process. Work with GIO to decommission assets. For priority requests, contact your PM.
+- PXE boot assets with the latest approved disk-wipe image.
 
-### Initiating flip the bit
+### Start decommissioning
 
-After completing the prerequisites, initiate Flip the Bit as follows:
+After completing the prerequisites, start decommissioning as follows:
 
-1. **Find the assets to decommission:** Search for assets in aDB and confirm that you have permission to decommission them. You need the Decommissioner role in aDB.
-1. **Remove the assets from production:** Confirm that the assets are no longer part of the active infrastructure.
-1. **Set the disposition status:** In aDB, change the asset's disposition status to `DECOMMISSION_REQUESTED`. This starts the decommissioning process.
-1. **Wait through the cooldown period:** A 24-hour cooldown begins after you set the disposition status. You can cancel decommissioning during this period by clearing the disposition status.
-1. **Complete the process after the cooldown:** Decommissioning becomes irreversible after the 24-hour cooldown. After a successful PXE boot, the host checks the wipe software, and the asset's user value changes to `IS-bot`. This indicates that the IS team is responsible for the wipe process.
+1. **Find the assets to decommission:** Search for the assets in the asset database and confirm that you have permission to decommission them. You need the decommissioner role.
+2. **Remove the assets from production:** Confirm that the assets are no longer part of the active infrastructure.
+3. **Set the disposition status:** In the asset database, change the asset's disposition status to **Decommission requested**. This starts the decommissioning process.
+4. **Wait through the cooldown period:** A 24-hour cooldown begins after you set the disposition status. To cancel decommissioning during this period, clear the disposition status.
+5. **Complete the process after the cooldown:** Decommissioning becomes irreversible after the 24-hour cooldown. After a successful PXE boot, the host runs the wipe software, and the asset's owner changes to the wipe automation account. The IT team now owns the wipe process.
 
-### Post-Flip the Bit activities
+### After decommissioning starts
 
-After the 24-hour cooldown and successful initiation of Flip the Bit, the asset proceeds through several stages before it can be physically removed from the data center.
+After the 24-hour cooldown, the asset moves through several stages before the site team can physically remove it from the data center.
 
 #### Asset ownership
 
-After the 24-hour cooldown and a successful PXE boot, the asset's user value changes to `IS-bot`. The IS team assumes responsibility for the asset, and your team is no longer responsible for it.
+After the cooldown and a successful PXE boot, the IT team assumes responsibility for the asset, and your team is no longer responsible for it.
 
 #### Drive wipe
 
-Magic-eraser securely wipes all drives in the asset. Apple InfoSec (AIS) approves this process to ensure that all data is erased. PXE boot the asset with the magic-eraser image for the wipe process to work.
+The approved disk-wipe image securely erases all drives in the asset. The information security team approves this process. The wipe works only if the asset PXE boots with the approved image.
 
 #### Wipe outcomes
 
-- **All drives wiped:** The asset is ready for secure resale or removal from Apple facilities.
-- **One or more drives fail to wipe:** The failed drives are removed and recorded in the aDB Drives system. These drives follow the aDB Media chain-of-custody workflow for tracking and handling.
+- **All drives wiped:** The asset is ready for secure resale or removal from company facilities.
+- **One or more drives fail to wipe:** The site team removes the failed drives and records them in the asset database. These drives follow the media chain-of-custody workflow for tracking and handling.
 
-#### Asset management (sustainability)
+#### Asset disposition
 
-After the wipe succeeds, aDB updates the asset's disposition status to `DECOMMISSIONED`. The asset then enters a sustainability algorithm that determines its next action (for example, resale, recycling, stock retention, or break-fix).
+After the wipe succeeds, the asset database sets the asset's disposition status to **Decommissioned**. A sustainability policy then determines the asset's next step (for example, resale, recycling, stock retention, or break-fix).
 
-The asset receives the `decomm_ready_to_unrack` tag to indicate that it is ready for physical removal from the rack.
+The asset database then marks the asset as ready to unrack.
 
-#### Site Services (DCO)
+#### Data center operations
 
-The Data Center Operations (DCO) team uses the aDB iOS app to monitor and prioritize the removal of decommissioned assets, with a focus on space-constrained locations.
+The Data Center Operations team uses a mobile app to monitor and prioritize the removal of decommissioned assets, with a focus on space-constrained locations. When an asset is ready to unrack, the app notifies the team.
 
-When an asset receives the `decomm_ready_to_unrack` tag, the app notifies the DCO team that the asset is ready for physical removal from the data center.
-
-- If all drives were wiped successfully, the DCO team verifies the asset details and removes the asset physically and logically.
-- If any drives failed to wipe, the DCO team removes the failed drives, validates their details (serial number, make, and model), and records them in aDB Media to maintain the chain of custody.
-
-## Links
-
-- SAFE portal for submitting a JIRA ticket (internal link redacted)
-- aDB deployments for DRC (internal link redacted)
-- Flip the Bit full-process notes (internal link redacted)
+- If the wipe succeeded on all drives, the team verifies the asset details and removes the asset physically and logically.
+- If any drives failed to wipe, the team removes the failed drives, validates their details (serial number, make, and model), and records them in the asset database to maintain the chain of custody.

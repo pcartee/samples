@@ -1,12 +1,12 @@
 ---
 title: Cloud infrastructure demand planning
-author: mgauthier@apple.com
+author: pcartee
 date: "2025-10-10"
-description: Describes the 15-month cloud infrastructure demand-planning process, including demand collection, normalization, platform translation, forecast validation and publication, variance monitoring, quarterly refreshes, and fiscal-year budgeting.
+description: Describes a 15-month cloud infrastructure demand-planning process, including demand collection, normalization, platform translation, forecast validation and publication, variance monitoring, quarterly refreshes, and fiscal-year budgeting.
 sidebar_position: 1
 ---
 
-This document describes Apple's capacity-planning process for cloud infrastructure resources, including the [infrastructure demand-planning cycle](#infrastructure-demand-planning-cycle) and [process flow](#process-flow).
+This document describes a capacity-planning process for cloud infrastructure resources, including the [infrastructure demand-planning cycle](#infrastructure-demand-planning-cycle) and [process flow](#process-flow).
 
 ## Scope
 
@@ -15,14 +15,14 @@ This process covers end-to-end infrastructure demand planning for bare-metal ser
 - **Bare-metal infrastructure:** Capacity units such as racks, physical nodes, standalone hosts, and site-level power requirements.
 
 :::note
-Bare-metal infrastructure has specific policies and requirements. See the internal Bare Metal Policy documentation for more information.
+Bare-metal infrastructure has its own policies and requirements. For details, see your organization's bare-metal policy.
 :::
 
 - **Platforms:**
   - **Non-foundational platforms:** Virtualized sellable units, including vCPU, RAM, block storage, GPU units, and bandwidth.
   - **Foundational platforms:** Capacity units such as racks, physical nodes, standalone hosts, and site-level power requirements for platform expansion.
   - **Line-of-business (LOB) platforms:** Capacity units such as racks, physical nodes, standalone hosts, and site-level power requirements for foundational platform expansion.
-- **Third-party cloud (3PC):** Forecasted usage across AWS, GCP, and LLM services, including compute, storage, GPUs, block storage, and tokens provisioned through public cloud platforms.
+- **Third-party cloud:** Forecasted usage across public cloud providers and LLM services, including compute, storage, GPUs, block storage, and tokens.
 
 ## Infrastructure demand planning cycle
 
@@ -38,24 +38,24 @@ Bare-metal infrastructure has specific policies and requirements. See the intern
 
 ### 1. Demand signal collection
 
-Demand signal collection is the systematic gathering of data that indicates infrastructure needs. It is the first step in Apple's cloud infrastructure demand-planning process.
+Demand signal collection is the systematic gathering of data that indicates infrastructure needs. It's the first step in the demand-planning process.
 
-**DRI: CIBO Demand Team.** Each LOB or non-foundational platform signals infrastructure demand based on key business drivers, including the following:
+**Owner: Demand Planning team.** Each LOB or non-foundational platform signals infrastructure demand based on key business drivers, including the following:
 
 - **Demand types:**
-  - **Organic growth:** Increases in active users, engagement, concurrent sessions, or storage requirements (for example, iCloud Photos).
+  - **Organic growth:** Increases in active users, engagement, concurrent sessions, or storage requirements (for example, a consumer photo storage service).
   - **Internal development needs:** Capacity for testing, experimentation, product and development simulations, and developer environments.
   - **Migration:** Moves from bare metal to platforms, between platforms, from platforms to third-party cloud, or from third-party cloud to platforms.
   - **Hygiene:** Hardware refreshes required because of age or security vulnerabilities.
   - **New features:** Infrastructure for new offerings or major updates.
   - **Market and geographic expansion:** Regional scaling to support business growth and expansion into new territories.
-  - **Seasonal patterns and events:** Anticipated demand spikes around holidays or operating system releases (for example, Christmas, Lunar New Year, or a fall software launch).
+  - **Seasonal patterns and events:** Anticipated demand spikes around holidays or major product launches.
 - **Forecast submission channels:**
-  - **Atlas Customer Forecast Tool (CFT):** Submit standard hardware SKUs and platform resource forecasts using this tool.
+  - **Customer forecast tool:** Submit standard hardware SKUs and platform resource forecasts in the forecasting tool.
   - **Direct coordination with demand planners:** Use this channel for nonstandard hardware configurations or specialized use cases.
-  - **Third-party cloud and LLM forecast templates:** The Demand Planning team provides Keynote-based templates for AWS, GCP, and third-party LLM infrastructure, including GPU-intensive workloads.
+  - **Third-party cloud and LLM forecast templates:** The Demand Planning team provides spreadsheet templates for public cloud and third-party LLM infrastructure, including GPU-intensive workloads.
 
-#### 1.1 Required fields for Apple Cloud demand
+#### 1.1 Required fields for private cloud demand
 
 - Demand type
 - Initiative or project name
@@ -73,29 +73,29 @@ Demand signal collection is the systematic gathering of data that indicates infr
 - Whether the demand is new or for an existing account
 - Product SKU
 - Resource type
-- Account (if an existing account is expected to grow)
+- Account (if an existing account will grow)
 - Region or availability zone (AZ)
 - Demand justification or description
 
 ### 2. Demand normalization
 
-**DRI: CIBO Demand Team.** The CIBO Demand Team standardizes demand signals to ensure consistency, accuracy, and readiness for downstream forecasting and modeling across platforms.
+**Owner: Demand Planning team.** The Demand Planning team standardizes demand signals so they're consistent, accurate, and ready for downstream forecasting and modeling across platforms.
 
 #### Normalization activities
 
 - **Standardize resource units:** Normalize inputs to common infrastructure units, such as sellable units or hardware SKUs and configurations.
-- **Align the forecast horizon:** Ensure all submissions map to the 15-month rolling forecast window.
+- **Align the forecast horizon:** Map every submission to the 15-month rolling forecast window.
 - **Eliminate redundancies:** Identify and remove overlaps between forecasted demand and fulfilled or in-flight capacity.
 - **Incorporate supply constraints:** Adjust demand for known data center, regional, or zone-level limitations (for example, power caps or floor space).
 
 ### 3. Platform resource translation
 
-**DRI: Platform Capacity.** Platform engineering teams translate LOB growth signals into hardware requirements.
+**Owner: Platform capacity teams.** Platform engineering teams translate LOB growth signals into hardware requirements.
 
 #### Translation activities
 
 - Map sellable-unit demand to specific hardware SKUs and configurations.
-- **Apply platform architecture standards:** Ensure consistency, performance, and scalability.
+- **Apply platform architecture standards:** Keep configurations consistent, performant, and scalable.
 - Incorporate efficiency gains from software optimizations or infrastructure improvements.
 - Offset new demand with existing platform inventory to avoid over-provisioning.
 - Account for buffer capacity to mitigate forecast uncertainty and maintain performance headroom across regions and workloads.
@@ -103,35 +103,35 @@ Demand signal collection is the systematic gathering of data that indicates infr
 
 ### 4. Forecast aggregation
 
-**DRI: CIBO Demand Management.** The Demand Planning team consolidates and models total infrastructure demand.
+**Owner: Demand Planning team.** The Demand Planning team consolidates and models total infrastructure demand.
 
 #### Aggregation activities
 
 - Aggregate forecasts across bare metal, platforms, third-party cloud, and LLMs.
-- Translate Apple Cloud resource requirements into site-level space and power.
+- Translate private cloud resource requirements into site-level space and power.
 - Validate forecast accuracy by comparing trends against historical actuals and usage patterns.
 - Build the preliminary 15-month infrastructure forecast dataset to support downstream planning.
 
 ### 5. Forecast validation and review
 
-**DRI:** CIBO Demand Team.
+**Owner:** Demand Planning team.
 
 #### Validation activities
 
-- Validate space and power availability at each data center to ensure physical capacity can support forecasted demand.
+- Validate space and power availability at each data center to confirm that physical capacity can support forecasted demand.
 - Review changes from the previous forecast. If you detect material deviations, confirm with the LOB or platform team that the changes are intentional and reflect updated business assumptions.
 - Confirm hardware delivery timelines and availability with supply planning partners.
 - Identify anomalies or outliers that require follow-up with LOBs or platform teams for clarification.
 
 ### 6. Forecast publication and distribution
 
-The CIBO Demand Team publishes and shares the finalized 15-month forecast with key stakeholders to support alignment and execution.
+The Demand Planning team publishes and shares the finalized 15-month forecast with key stakeholders to support alignment and execution.
 
 #### Publication activities
 
 - Publish the forecast by platform and resource type, including compute, storage, GPU, network, and third-party cloud.
 - Include detailed bare-metal demand in capacity units (racks, nodes, and site-level power).
-- Maintain version control and access through PostgreSQL tables, shared Keynote files, and Box folders.
+- Maintain version control and access through database tables, shared spreadsheets, and shared document folders.
 - Highlight material changes from the previous cycle and identify dependencies or decisions stakeholders need to address.
 
 #### 6.1 Distribution list
@@ -142,7 +142,7 @@ Distribute forecast outputs to:
 - Data center capacity planning
 - Infrastructure finance
 - LOB finance
-- LOB capacity DRIs
+- LOB capacity owners
 - Infrastructure leadership
 - Platform engineering teams
 - Corporate procurement (third-party cloud)
@@ -157,7 +157,7 @@ Monthly variance tracking helps maintain forecast accuracy and continuously impr
 - Engage with LOBs and platform teams to validate findings and update business assumptions.
 - Incorporate insights into future forecast cycles to refine models and increase accuracy over time.
 - Maintain a historical log of variances to identify recurring patterns and inform long-range planning.
-- Update the forecast to reflect actual usage in the forward-looking forecast.
+- Update the forward-looking forecast to reflect actual usage.
 
 #### 7.1 Root cause investigation
 
@@ -185,5 +185,5 @@ The infrastructure demand forecast informs annual financial and strategic plans.
 #### Budget integration activities
 
 - Incorporate demand signals into long-range infrastructure expansion plans, including data center builds, regional growth, and technology changes.
-- Enable executive-level visibility into infrastructure trends, investment needs, and capacity posture.
-- Work closely with infrastructure finance so forecasts inform bottom-up budget proposals and top-down planning assumptions.
+- Give executives visibility into infrastructure trends, investment needs, and capacity posture.
+- Work with infrastructure finance so forecasts inform bottom-up budget proposals and top-down planning assumptions.

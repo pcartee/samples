@@ -1,26 +1,26 @@
 ---
 title: Platform capacity approval process
-author: a_kanduri@apple.com
+author: pcartee
 date: "2025-10-10"
 description: Describes the review, approval, and fulfillment process for platform capacity requests from lines of business and non-foundational platforms, including roles, required information, and stakeholder responsibilities.
 sidebar_position: 3
 ---
 
-This document describes Apple's Supply Buildout Process for Cloud Infrastructure Build Operations (CIBO). It explains how platform capacity requests are reviewed, approved, and fulfilled.
+This document describes how stakeholders review, approve, and fulfill platform capacity requests.
 
 ## Purpose
 
-This process governs the review and approval of platform capacity requests that lines of business (LOBs) and non-foundational platforms (KCS and ADP) submit to platform teams, such as Compute, Storage, and Data Services, for fulfillment.
+This process governs the review and approval of platform capacity requests that lines of business (LOBs) and non-foundational platforms submit to platform teams, such as compute, storage, and data services, for fulfillment.
 
-## Process Flow
+## Process flow
 
 :::note
-Perform steps one through six in the order presented.
+Complete the following six steps in order.
 :::
 
 ### Capacity request submission
 
-**Owner:** LOB capacity requestor
+**Owner:** LOB capacity requester
 
 - The LOB requester notifies their Demand Planner of a platform capacity request.
 - The requester must include the business driver, platform, resource type (for example, vCPU, RAM, or sellable unit), quantity, need-by date, and business justification.
@@ -29,29 +29,29 @@ Perform steps one through six in the order presented.
 
 ### LOB demand planner review
 
-**Owner:** LOB Demand Planner (see the people matrix below)
+**Owner:** LOB Demand Planner (see [Roles and responsibilities](#roles-and-responsibilities))
 
 - Validate the request for completeness and accuracy.
-- Consult the Platform Capacity DRI to determine whether sufficient capacity is available.
+- Consult the platform capacity owner to determine whether sufficient capacity is available.
 - Translate the platform resource request into a capital expenditure (CapEx) estimate.
 - Prepare an approval request email with the business driver, resource type, quantity, need-by date, justification, and CapEx estimate.
-- Include these stakeholders in the email: Capacity Requestor, LOB Capacity DRI, LOB Financial Controller, CIBO Platform Demand Planner, Platform Capacity DRI, Infrastructure Finance, and ASE Capacity EPMs.
+- Include these stakeholders in the email: the capacity requester, LOB capacity owner, LOB financial controller, platform demand planner, platform capacity owner, infrastructure finance, and capacity management program managers.
 
-**Output:** An email requesting approval, sent to the LOB Capacity DRI and financial controller.
+**Output:** An email requesting approval, sent to the LOB capacity owner and financial controller.
 
-### LOB capacity DRI review
+### Line-of-business capacity owner review
 
-**Owner:** LOB Capacity DRI (see the people matrix below)
+**Owner:** LOB capacity owner (see [Roles and responsibilities](#roles-and-responsibilities))
 
 - Review the request for alignment with strategic business priorities and capacity objectives.
 - Verify the timing and accuracy of resource requirements.
 - Approve or modify the request, or request clarification as needed.
 
-**Output:** The LOB Capacity DRI provides feedback by email as needed and sends an approval email.
+**Output:** The LOB capacity owner provides feedback by email as needed and sends an approval email.
 
 ### LOB financial controller review
 
-**Owner:** LOB Financial Controller (see the people matrix below)
+**Owner:** LOB Financial Controller (see [Roles and responsibilities](#roles-and-responsibilities))
 
 - Review the financial implications of the request.
 - Validate budget alignment with fiscal constraints and forecasts.
@@ -63,14 +63,14 @@ Perform steps one through six in the order presented.
 
 **Owner:** LOB Demand Planning Team
 
-- Share the fully approved request with the Platform Demand Planner and Platform Capacity DRI.
+- Share the fully approved request with the Platform Demand Planner and platform capacity owner.
 - Include a breakdown by resource type (for example, vCPU, GPU, or TB of storage), need-by month, and data center.
 
-**Output:** An email notifying the Platform Demand Planner and Platform Capacity DRI of the approved demand.
+**Output:** An email notifying the Platform Demand Planner and platform capacity owner of the approved demand.
 
 ### Platform acknowledgment, review, and response
 
-**Owner:** Platform Capacity DRI
+**Owner:** platform capacity owner
 
 - Review the approved request for feasibility against existing platform constraints, such as supply availability, deployment timelines, and architectural dependencies.
 - Notify the LOB Demand Planner and other stakeholders of any issues or risks that might affect timely fulfillment.
@@ -79,32 +79,26 @@ Perform steps one through six in the order presented.
 
 ### Platform approval guidelines
 
-For detailed information about platform approval guidelines, see the internal CIBO platform approval and allocation guidelines (link redacted).
+Each platform team publishes its own approval and allocation guidelines. Check them before you approve or reject a request.
 
-## LOB capacity roles and responsibilities matrix
+## Roles and responsibilities
 
-| Line of business (LOB)          | CIBO Demand Planner | LOB Finance Controller | LOB Capacity DRI | LOB Capacity Point of Contact | LOB Capacity Team |
-| ------------------------------- | ------------------- | ---------------------- | ---------------- | ----------------------------- | ----------------- |
-| AIML                            | Redacted            | Redacted               | Redacted         | Various                       |                   |
-| Apps                            | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| HW-Technology                   | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| iCloud                          | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| IS&T                            | Redacted            | Redacted               | Redacted         | Redacted                      | Redacted          |
-| Maps                            | Redacted            | Redacted               | Redacted         | Redacted                      | Redacted          |
-| Media                           | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| Private Cloud Compute (PCC)     | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| SWE                             | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
-| Wallet, Payments, and Commerce  | Redacted            | Redacted               | Redacted         | Redacted                      |                   |
+### Line-of-business roles
 
-## Platform capacity roles and responsibilities matrix
+| Role | Responsibilities |
+| --- | --- |
+| Demand planner | Validates requests, estimates CapEx, and coordinates approvals for the LOB. |
+| Finance controller | Confirms that the request fits the LOB's budget and fiscal plan. |
+| Capacity owner | Approves requests against the LOB's business priorities and capacity objectives. |
+| Capacity point of contact | Gathers requirements from engineering teams and submits requests. |
+| Capacity team | Supports the capacity owner with analysis and tracking. |
 
-| Platform                     | CIBO Demand Planner | Infra Finance | ASE Capacity EPM | Platform Capacity DRI | ASE Infrastructure Engineering |
-| ---------------------------- | ------------------- | ------------- | ---------------- | --------------------- | ------------------------------ |
-| Kube                         | Redacted            | Redacted      |                  | Redacted              | Redacted                       |
-| Simcloud                     | Redacted            | Redacted      |                  | Redacted              | Redacted                       |
-| Apple Cloud Elastic Compute  | Redacted            | Redacted      | Redacted         | Redacted              | Redacted                       |
-| Cassandra                    | Redacted            | Redacted      |                  | Redacted              | Redacted                       |
-| OS2.0                        | Redacted            | Redacted      |                  | Redacted              | Redacted                       |
-| ACED/ScaleIO                 | Redacted            | Redacted      |                  | Redacted              | Redacted                       |
-| FDB                          | Redacted            | Redacted      |                  | Redacted              |                                |
-| Hadoop to Tiered Storage     | Redacted            | Redacted      |                  | Redacted              |                                |
+### Platform roles
+
+| Role | Responsibilities |
+| --- | --- |
+| Platform demand planner | Tracks approved demand for the platform and feeds it into the forecast. |
+| Infrastructure finance | Reviews platform spending and capital plans. |
+| Capacity management program manager | Coordinates the forecast and approval cycle across platforms. |
+| Platform capacity owner | Confirms that the platform can fulfill the request and flags constraints or risks. |
+| Infrastructure engineering | Builds and delivers the platform capacity. |
