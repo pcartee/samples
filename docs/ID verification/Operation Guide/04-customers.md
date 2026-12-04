@@ -292,28 +292,28 @@ Before you begin, gather this information:
 
 1. Select the **Edit Profile** link in the upper-right corner of the *SinglePoint Studio* page. The *Edit Profile* dialog displays.
 
-1. Select the **Windows Authentication** tab.
+2. Select the **Windows Authentication** tab.
 
    ![Windows Authentication configuration fields in Studio](/img/operations-guide/_page_27_Picture_1.jpeg)
 
-1. Select **Enabled** from the **Status** drop-down list.
+3. Select **Enabled** from the **Status** drop-down list.
 
    :::note
    If you have an existing IWA configuration and change the status to **Disabled**, the configuration information is deleted.
    :::
 
-1. Complete these fields:
+4. Complete these fields:
 
    - **Username** - Enter the username for a domain account.
    - **Password** - Enter the password for the specified account.
    - **Domain Name** - Enter the fully qualified domain name.
    - **WINS Name** - The WINS-style domain name is extracted and displayed automatically.
 
-1. To optionally make the ID Router a member of your network, select **Join**. The ID Router must be on the domain network but does not have to be on the premises.
+5. To optionally make the ID Router a member of your network, select **Join**. The ID Router must be on the domain network but doesn't have to be on the premises.
 
-1. Select **Save**.
+6. Select **Save**.
 
-<MyPartial />
+7. Configure network authentication so Windows trusts the Identity Router. See [Configure network authentication](#configure-network-authentication).
 
 ### IWA - Enabled by IP Networks
 
@@ -335,17 +335,17 @@ The **Windows Authentication** tab is accessed from the *Edit Profile* dialog.
 
 1. Select the **Edit Profile** link in the upper-right corner of the *SinglePoint Studio* page. The *Edit Profile* dialog displays.
 
-1. Select the **Windows Authentication** tab.
+2. Select the **Windows Authentication** tab.
 
    ![Windows Authentication settings with client IP network fields](/img/operations-guide/_page_29_Picture_4.jpeg)
 
-1. Select **Enabled by IP Networks** from the **Status** drop-down list.
+3. Select **Enabled by IP Networks** from the **Status** drop-down list.
 
    :::note
    If you have an existing IWA configuration and change the status to **Disabled**, the configuration information is deleted.
    :::
 
-1. Configure Integrated Windows Authentication by completing these fields:
+4. Configure Integrated Windows Authentication by completing these fields:
 
    - **Username** - Enter the username for a domain account.
    - **Password** - Enter the password for the account.
@@ -353,14 +353,18 @@ The **Windows Authentication** tab is accessed from the *Edit Profile* dialog.
    - **WINS Name** - The WINS-style domain name is extracted and displayed automatically.
    - **Token Validity Period** - Enter the number of days a token is valid.
 
-1. Configure the client’s IWA client networks by completing these fields:
+5. Configure the client’s IWA client networks by completing these fields:
 
    - **IP** - Enter the starting IP address for the client's network.
    - **Mask** - Enter a value that allows eight or more addresses in the class C subnet. For example: **255.255.248.0**.
 
-1. Select **Join Domain** to make the ID Router a member of your domain. The ID Router must be connected to the domain network but does not have to be physically on the premises.
+6. Select **Join Domain** to make the ID Router a member of your domain. The ID Router must be on the domain network but doesn't have to be physically on the premises.
 
-1. Select **Save**.
+7. Select **Save**.
+
+8. Configure network authentication so Windows trusts the Identity Router. See [Configure network authentication](#configure-network-authentication).
+
+### Configure network authentication
 
 <MyPartial />
 
