@@ -68,9 +68,16 @@ const config = {
         // Please change this to your repo.
         // Remove this to remove the "edit this page" links.
         routeBasePath: '/', // Serve the docs at the site's root
+        // Setting `exclude` replaces Docusaurus's defaults, so the first four
+        // entries restore them. They keep partials (files and folders whose
+        // names start with "_", such as docs/_includes/) from being published
+        // as standalone pages. Imports of excluded files still work.
         exclude: [
+          '**/_*.{js,jsx,ts,tsx,md,mdx}',
+          '**/_*/**',
+          '**/*.test.{js,jsx,ts,tsx}',
+          '**/__tests__/**',
           '**/Include/**',
-          '**/include-shared/**',
         ],
       },
       // There's no blog/ folder, so the blog plugin is off.
