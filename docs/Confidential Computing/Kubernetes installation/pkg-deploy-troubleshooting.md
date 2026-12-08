@@ -193,14 +193,14 @@ sudo /usr/local/bin/k3s-uninstall.sh
 
 ### Expand logical volumes
 
-1. Check the volume group allocation.
+1. Check the volume group allocation by running `sudo vgdisplay`.
 
    :::note
    The command can display multiple volume groups. Select the group that
    you want to expand.
    :::
 
-   ![Terminal output from `vgdisplay` showing volume group allocation, including allocated and free physical extents.](/img/pkgsw/vgdisplay.png)
+   {/* ![Terminal output from `vgdisplay` showing volume group allocation, including allocated and free physical extents.](/img/pkgsw/vgdisplay.png) */}
 
 1. If `Free PE/Size` shows sufficient space, you can extend the logical
    volume. Run the following command:

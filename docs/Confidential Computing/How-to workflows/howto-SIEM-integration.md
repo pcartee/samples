@@ -38,7 +38,7 @@ Only a tenant admin can manage SIEM service details, including adding, updating,
 1. Select **Configurations**.
 1. Select **Reporting (SIEM) applications**.
 
-![The TA Configurations page with Reporting (SIEM) applications selected, showing the SIEM service selector, security event options, authentication type, and Save button.](/img/howto-SIEM-integration/siem-config.png)
+{/* ![The TA Configurations page with Reporting (SIEM) applications selected, showing the SIEM service selector, security event options, authentication type, and Save button.](/img/howto-SIEM-integration/siem-config.png) */}
 
 ### Reporting (SIEM) applications
 
@@ -58,9 +58,9 @@ In **SIEM service (required)**, select a service from the list:
 
 #### Security event type
 
-Select the security event types for which you want real-time notifications:
+Select the security event types for which you want real-time notifications.
 
-![The Security Event Type options, with Successful attestation and Failed attestation both selected.](/img/howto-SIEM-integration/siem-event.png)
+{/* ![The Security Event Type options, with Successful attestation and Failed attestation both selected.](/img/howto-SIEM-integration/siem-event.png) */}
 
 1. Go to **Security event type (required)**.
 1. Select one or both options:
@@ -74,7 +74,7 @@ Select the security event types for which you want real-time notifications:
 
 #### Configuration data
 
-![The Configuration Data section with fields for the SIEM endpoint URL and authentication key.](/img/howto-SIEM-integration/siem-data.png)
+{/* ![The Configuration Data section with fields for the SIEM endpoint URL and authentication key.](/img/howto-SIEM-integration/siem-data.png) */}
 
 In **Configuration Data**, enter a valid endpoint URL and the API key in the corresponding fields. A text hint indicates where to find this information.
 

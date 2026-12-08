@@ -11,7 +11,7 @@ import MyPartial from '../../_includes/_network-auth.md';
 
 The *Customers* page displays all customers associated with your Studio system. Studio is designed to enable its users to manage their customers easily and efficiently. For example, the customer icon highlight indicates the customer’s status. To view more information, hover over the customer’s icon and select the expand icon. A flyout window displays the customer’s current information.
 
-![Customers page with customer status icons](/img/operations-guide/_page_18_Picture_2.jpeg)
+{/* ![Customers page with customer status icons](/img/operations-guide/_page_18_Picture_2.jpeg) */}
 
 The icons below each customer icon let the system administrator perform actions for that customer. The following table describes each icon and its action.
 
@@ -45,7 +45,7 @@ The **Set Customer Context** option lets a system administrator view and manage 
 
 1. Hover over the customer, then select the **Set Customer Context** button.
 
-   ![Customer icon menu used to set customer context](/img/operations-guide/_page_19_Picture_4.jpeg)
+   {/* ![Customer icon menu used to set customer context](/img/operations-guide/_page_19_Picture_4.jpeg) */}
 
 1. Select **Yes** in the confirmation window. The context is set to the selected customer.
 
@@ -67,11 +67,11 @@ The information entered on the **Configuration** tab appears when the customer h
 
 1. Select the **Customers** link at the top of the page.
 
-   ![Customers page with the New Customer control](/img/operations-guide/_page_20_Picture_0.jpeg)
+   {/* ![Customers page with the New Customer control](/img/operations-guide/_page_20_Picture_0.jpeg) */}
 
 1. Select the **New Customer** icon. The *New Customer* dialog displays.
 
-   ![New Customer dialog with configuration fields](/img/operations-guide/_page_20_Picture_3.jpeg)
+   {/* ![New Customer dialog with configuration fields](/img/operations-guide/_page_20_Picture_3.jpeg) */}
 
 1. Complete these fields:
 
@@ -119,7 +119,7 @@ The **SSO Configuration** tab is used to configure the customer's user session, 
 
 1. Select the **SSO Configuration** tab.
 
-   ![SSO Configuration tab with user session and cipher rotation settings](/img/operations-guide/_page_21_Picture_10.jpeg)
+   {/* ![SSO Configuration tab with user session and cipher rotation settings](/img/operations-guide/_page_21_Picture_10.jpeg) */}
 
 ### User session
 
@@ -193,7 +193,7 @@ If you use **Protect All Application Areas** to protect the entire portal web se
 
    The *Portal* dialog displays with the **Default Portal** option selected.
 
-   ![New Customer dialog with portal configuration options](/img/operations-guide/_page_23_Picture_8.jpeg)
+   {/* ![New Customer dialog with portal configuration options](/img/operations-guide/_page_23_Picture_8.jpeg) */}
 
 1. Select **Default Portal**. The default portal fields display.
 
@@ -221,7 +221,7 @@ If you use **Protect All Application Areas** to protect the entire portal web se
 
 1. Select the **Portal** tab if it is not already selected. The *Portal* dialog displays with the **Default Portal** option selected.
 
-   ![Custom Portal configuration screen](/img/operations-guide/_page_24_Diagram_9.jpeg)
+   {/* ![Custom Portal configuration screen](/img/operations-guide/_page_24_Diagram_9.jpeg) */}
 
 1. Select **Custom Portal**. The *Custom Portal* text fields display.
 
@@ -294,7 +294,7 @@ Before you begin, gather this information:
 
 2. Select the **Windows Authentication** tab.
 
-   ![Windows Authentication configuration fields in Studio](/img/operations-guide/_page_27_Picture_1.jpeg)
+   {/* ![Windows Authentication configuration fields in Studio](/img/operations-guide/_page_27_Picture_1.jpeg) */}
 
 3. Select **Enabled** from the **Status** drop-down list.
 
@@ -337,7 +337,7 @@ The **Windows Authentication** tab is accessed from the *Edit Profile* dialog.
 
 2. Select the **Windows Authentication** tab.
 
-   ![Windows Authentication settings with client IP network fields](/img/operations-guide/_page_29_Picture_4.jpeg)
+   {/* ![Windows Authentication settings with client IP network fields](/img/operations-guide/_page_29_Picture_4.jpeg) */}
 
 3. Select **Enabled by IP Networks** from the **Status** drop-down list.
 
@@ -382,7 +382,7 @@ Only a Symplified administrator can enable Identity Router clustering.
 
 1. Select the **IDR Clustering** tab. The *IDR Clustering* dialog displays.
 
-   ![Customer dialog with the IDR Clustering tab selected](/img/operations-guide/_page_31_Picture_5.jpeg)
+   {/* ![Customer dialog with the IDR Clustering tab selected](/img/operations-guide/_page_31_Picture_5.jpeg) */}
 
 1. Select the **Clustering Enabled** checkbox to enable IDR clustering, then select the type of clustering to perform:
 
@@ -436,7 +436,7 @@ To configure an Identity Router for CIFS clustering, configure the LMCompatibili
 
 1. Enter **gpmc.msc**, then select **OK**. The *Group Policy Management* dialog displays.
 
-   ![Group Policy Management console](/img/operations-guide/_page_33_Picture_3.jpeg)
+   {/* ![Group Policy Management console](/img/operations-guide/_page_33_Picture_3.jpeg) */}
 
 1. Select the domain of interest, for example, `cust2.env2`, and expand **`<domain>` > Domain Controllers > Default Domain Controllers Policy**.
 
@@ -444,13 +444,13 @@ To configure an Identity Router for CIFS clustering, configure the LMCompatibili
 
    The *Group Policy Management Editor* dialog displays.
 
-   ![Group Policy Management Editor navigation tree](/img/operations-guide/_page_34_Picture_2.jpeg)
+   {/* ![Group Policy Management Editor navigation tree](/img/operations-guide/_page_34_Picture_2.jpeg) */}
 
-1. In the Group Policy Management *Editor* dialog, select **Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options**, as shown above.
+1. In the Group Policy Management *Editor* dialog, select **Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options**.
 
 1. In the *Policy* section, right-click **Network security: LAN Manager authentication level**, select the desired policy, then select **OK**.
 
-   ![LAN Manager authentication policy settings](/img/operations-guide/_page_34_Picture_5.jpeg)
+   {/* ![LAN Manager authentication policy settings](/img/operations-guide/_page_34_Picture_5.jpeg) */}
 
    :::warning
    Do not select **Send NTLM v2 response only Refuse LM & NTLM** because this policy does not work with Studio.
@@ -466,7 +466,7 @@ To configure an Identity Router for CIFS clustering, configure the LMCompatibili
 
 1. Select the **IDR Clustering** tab.
 
-   ![New Customer dialog with clustering configuration](/img/operations-guide/_page_35_Picture_4.jpeg)
+   {/* ![New Customer dialog with clustering configuration](/img/operations-guide/_page_35_Picture_4.jpeg) */}
 
 1. Complete these fields:
 
@@ -498,7 +498,7 @@ User Management is a separate feature that the system administrator must enable.
 
 1. Select the **User Management** tab. The *User Management* dialog displays.
 
-   ![User Management Database Configuration settings](/img/operations-guide/_page_36_Picture_6.jpeg)
+   {/* ![User Management Database Configuration settings](/img/operations-guide/_page_36_Picture_6.jpeg) */}
 
 1. Complete these fields:
 
@@ -524,7 +524,7 @@ Use these instructions to configure audit logging for your Identity Router. You 
 
 1. Select the **Audit Logging** tab. The *Audit Logging* dialog displays.
 
-   ![Audit Logging Configuration tab and event settings](/img/operations-guide/_page_37_Picture_5.jpeg)
+   {/* ![Audit Logging Configuration tab and event settings](/img/operations-guide/_page_37_Picture_5.jpeg) */}
 
 1. Configure audit logging by selecting the event checkboxes:
 
@@ -563,7 +563,7 @@ Before you begin, obtain the Syslog server information for the destination that 
 
 The **Features** tab lets the system administrator select the features to which the customer has subscribed.
 
-![Features tab listing customer features and their enabled status](/img/operations-guide/_page_39_Picture_3.jpeg)
+{/* ![Features tab listing customer features and their enabled status](/img/operations-guide/_page_39_Picture_3.jpeg) */}
 
 1. Select the appropriate features for this customer:
 
