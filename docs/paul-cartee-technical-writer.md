@@ -117,13 +117,14 @@ Oct 2021–Jun 2022 \| Remote
 
 Feb 2021–Jun 2021 \| Remote \| Contract
 
-- Wrote SOX 2 compliance policies and procedures for open-source
-  software, sensitive data handling, and goods export. Worked closely
-  with legal and executives to maintain audit readiness.
+- Wrote compliance policies and procedures covering SOC 2 controls,
+  open-source software use, sensitive data handling, and export
+  control, working with the legal team and executives to maintain
+  audit readiness.
 
-- Wrote IT security policies and procedures aligned with NIST standards.
-  These served as the control framework for SentinelOne's successful
-  annual SOX audits.
+- Wrote IT security policies and procedures aligned with NIST
+  standards that served as the control framework for internal audits
+  supporting SOC 2 reporting and ISO/IEC 27001 certification.
 
 ### Workday — Senior Technical Writer (Contract)
 

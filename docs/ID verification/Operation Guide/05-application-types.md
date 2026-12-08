@@ -27,7 +27,7 @@ Basic access authentication is a method designed to allow a Web browser or other
 
 The *Application Types* page displays.
 
-![My Application Types page](/img/operations-guide/_page_40_Picture_11.jpeg)
+{/*![Application Types page](/img/operations-guide/_page_40_Picture_11.jpeg)*/}
 
 The **My Application Types** page displays the types of applications Studio can configure for your system.
 
@@ -35,7 +35,7 @@ The **My Application Types** page displays the types of applications Studio can 
 
 The *Edit Application Config* dialog displays.
 
-![Edit Application Config dialog for HTTP Basic](/img/operations-guide/_page_41_Picture_3.jpeg)
+{/*![Edit Application Config dialog for HTTP Basic](/img/operations-guide/_page_41_Picture_3.jpeg)*/}
 
 - 1) Complete the following fields: • **Name** - Enter a name for the application type • **Login URL** - Enter the login URL for the application type
   - **Customer**  This field is automatically populated
@@ -50,7 +50,7 @@ Digest access authentication sends an encrypted password over the network, and i
 
 The *My Application Types* page displays.
 
-![My Application Types page with HTTP Digest available](/img/operations-guide/_page_42_Picture_2.jpeg)
+{/*![Application Types page with HTTP Digest available](/img/operations-guide/_page_42_Picture_2.jpeg)*/}
 
 The **My Application Types** page displays the types of applications that can be configure in Studio for your system.
 
@@ -58,7 +58,7 @@ The **My Application Types** page displays the types of applications that can be
 
 The *Edit Authentication Config* dialog displays.
 
-![Edit Authentication Config dialog for HTTP Digest](/img/operations-guide/_page_42_Picture_6.jpeg)
+{/*![Edit Authentication Config dialog for HTTP Digest](/img/operations-guide/_page_42_Picture_6.jpeg)*/}
 
 - 1) Complete the following fields:
   - **Name**  Enter a name for the application type • **Login URL** - Enter the login URL for the application type •**Customer** - This field is automatically populated
@@ -81,7 +81,7 @@ Review the list below to ensure all the information needed to perform the task i
 
 The *My Application Types* page displays.
 
-![Application discovery form with customer and login URL fields](/img/operations-guide/_page_43_Picture_9.jpeg)
+{/*![Application discovery form with customer and login address fields](/img/operations-guide/_page_43_Picture_9.jpeg)*/}
 
 The **My Application Types** page displays the types of applications Studio can configure for your system.
 
@@ -96,7 +96,7 @@ The discovery process may take a substantial amount of time (two minutes or more
 
 information is found, the *Edit Authentication Config* dialog displays.
 
-![Edit Authentication Config dialog showing discovery results](/img/operations-guide/_page_44_Picture_1.jpeg)
+{/*![Edit Authentication Config dialog showing discovery results](/img/operations-guide/_page_44_Picture_1.jpeg)*/}
 
 #### **Authentication Configuration Information**
 
@@ -116,7 +116,7 @@ information is found, the *Edit Authentication Config* dialog displays.
 
 1) Select the **Forms** tab.
 
-![Forms tab with the discovered login form](/img/operations-guide/_page_45_Picture_2.jpeg)
+{/*![Forms tab with the discovered login form](/img/operations-guide/_page_45_Picture_2.jpeg)*/}
 
 - 1) Select the URL of the login form from the **Login Form** drop-down list.
 - 1) If necessary, delete the fields that are not needed for this form by clicking the **Delete** icon next to the fields that are not needed.
@@ -132,11 +132,11 @@ Custom forms are created to handle login authentication for Web applications spe
 
 #### 1) Click the **Add Custom Form** icon
 
-![Add Custom Form control](/img/operations-guide/_page_46_Picture_2.jpeg)
+{/*![Add Custom Form control](/img/operations-guide/_page_46_Picture_2.jpeg)*/}
 
 The **Edit Form** dialog displays.
 
-![Edit Form dialog with configuration fields](/img/operations-guide/_page_46_Picture_5.jpeg)
+{/*![Edit Form dialog with configuration fields](/img/operations-guide/_page_46_Picture_5.jpeg)*/}
 
 ### 2) Complete the following fields
 
@@ -146,7 +146,7 @@ The **Edit Form** dialog displays.
 
 1) Select the **Inputs** tab.
 
-![Inputs tab for configuring custom form inputs](/img/operations-guide/_page_47_Picture_2.jpeg)
+{/*![Inputs tab for configuring custom form inputs](/img/operations-guide/_page_47_Picture_2.jpeg)*/}
 
 #### 4) Complete the following fields
 

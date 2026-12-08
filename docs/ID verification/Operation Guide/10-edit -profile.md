@@ -46,7 +46,7 @@ The **My Company** tab is divided into four sections: *Company Information*, *Us
 - The *Edit Profile* dialog displays.
 - 1) Select the **My Company** tab to display the *My Company* dialog.
 
-![My Company tab with company information fields](/img/operations-guide/_page_68_Picture_5.jpeg)
+{/*![Company information tab in the Edit Profile dialog](/img/operations-guide/_page_68_Picture_5.jpeg)*/}
 
 1) Edit the appropriate fields:
 
@@ -99,7 +99,7 @@ Select a portal type to configure:
 
 The *Portal* dialog displays.
 
-![Portal tab with default portal server and client configuration](/img/operations-guide/_page_70_Picture_4.jpeg)
+{/*![Portal tab with default portal server and client configuration](/img/operations-guide/_page_70_Picture_4.jpeg)*/}
 
 ### **Portal Type**
 
@@ -125,9 +125,7 @@ The *Portal* dialog displays.
 
 The *Portal* dialog displays with the **Default Portal** option selected.
 
-![Portal Type settings with default and custom portal options](/img/operations-guide/_page_71_Picture_4.jpeg)
-
-![Screenshot of the Edit Profile setting in Atlantic Sources viewing a portal type setting.](/img/operations-guide/_page_71_Picture_4.jpeg)The screenshot displays the 'Edit Profile' setting in Atlantic Sources. The top bar shows the 'Edit Profile' icon and the 'My Company' button. The middle bar contains the 'Portal' button, 'Windows Add', 'EDN Clusters', 'User Manag', 'Backup', 'Restore', 'Audit Logging', and 'AuthN Source'. The bottom bar shows the 'Portal Type' button with two checked options: 'Default Portal' and 'Custom Portal'. The 'Portal Type' button is checked and shows 'Basic Custom Portal Configuration'. The 'Portal Page' button is a small rectangular box. The 'Portal Page' button is also checked. The 'Error Page' button is also checked. A small button 'Enable ATAX Proxy' is also checked. The 'ATAX Proxy Configuration' button is checked. The 'Portal Path' button is a small rectangular box. The 'Retrieving Portal Levels' button is also checked. The bottom bar contains the 'Close' icon, 'Search' icon, and 'Closed' icon.
+{/*![Portal Type settings with default and custom portal options](/img/operations-guide/_page_71_Picture_4.jpeg)*/}
 
 ### **Portal Type**
 
@@ -188,7 +186,7 @@ Follow these steps to configure IWA with Kerberos within SinglePoint Studio.
 - 1) Select the **Windows Authentication** tab.
 - 1) Select **Enable** from the **Status** drop-down list.
 
-![Windows Authentication settings for Kerberos](/img/operations-guide/_page_73_Picture_8.jpeg)
+{/*![Windows Authentication settings for Kerberos](/img/operations-guide/_page_73_Picture_8.jpeg)*/}
 
 **Note**: If you have an IWA configuration already saved and you change the status to **Disabled**, the
 
@@ -241,9 +239,9 @@ Follow these steps to configure IWA with Kerberos by IP Networks within SinglePo
 
 1) Select the **Enabled Kerberos by IP Networks** from the **Status** drop-down list.
 
-![Windows Authentication settings with IP network configuration](/img/operations-guide/_page_76_Picture_1.jpeg)
+{/*![Windows Authentication settings with IP network configuration](/img/operations-guide/_page_76_Picture_1.jpeg)*/}
 
-![Screenshot of the Windows App Edit Profile showing the 'Integrated Windows Authentication' section. The section includes a field for 'Status' with a button 'Enabled by IP Networks' and a field for 'Username', 'Password', 'Domain Name', 'WINS Name', and 'Taken validity Period'. The 'IWA Client Networks' section shows a screenshot of a Windows App Edit profile with a 'IP' field and a 'Mask' field. A 'QA3-KSY' note is at the bottom center.](/img/operations-guide/_page_76_Picture_1.jpeg)**Note**: If you have an IWA configuration already saved and you change the status to **Disabled**, the configuration information is deleted.
+**Note**: If you have an IWA configuration already saved and you change the status to **Disabled**, Studio deletes the configuration information.
 
 - 1) Complete the following fields: o **Username** - A username for an account on the domain o **Password** - The password for the specified account o **Domain Name** - The fully qualified name of the domain o **WINS Name** - The WINS-style domain name is automatically extracted and displayed o **Token Validity** - Enter number of days the current token will be valid
 - 1) In the **IP** field, the starting IP for your network.
@@ -277,14 +275,14 @@ Follow these steps to configure Identity Router NFS clustering.
 
 1) Click the **Customers** link at the top of the page.
 
-![Edit Profile page with the IDR Clustering tab](/img/operations-guide/_page_78_Picture_0.jpeg)
+{/*![Edit Profile page with the IDR Clustering tab](/img/operations-guide/_page_78_Picture_0.jpeg)*/}
 
 - 1) Click the **New Customer** icon. The *New Customer* dialog displays.
 - 1) Select the **IDR Clustering** tab.
 
-![Clustering Configuration settings in the Edit Profile dialog](/img/operations-guide/_page_78_Picture_2.jpeg)
+{/*![Clustering Configuration settings in the Edit Profile dialog](/img/operations-guide/_page_78_Picture_2.jpeg)*/}
 
-![Clustering Configuration dialog with the Clustering Enabled checkbox](/img/operations-guide/_page_78_Picture_2.jpeg)
+{/*![Clustering Configuration dialog with the Clustering Enabled checkbox](/img/operations-guide/_page_78_Picture_2.jpeg)*/}
 
 1) Select the **Clustering Enabled** checkbox to enable Identity Router Clustering and then select the type of clustering to perform:
 
@@ -310,31 +308,29 @@ These instructions are divided into 2 sections: *Set the LMCompatibilityLevel in
 
 - 1) At the Widows Server 2008 desktop, run **gpmc.msc** and press **Enter**.
 
-![Group Policy Management console](/img/operations-guide/_page_79_Picture_4.jpeg)
+{/*![Group Policy Management console](/img/operations-guide/_page_79_Picture_4.jpeg)*/}
 
 The *Group Policy Management Editor* dialog displays.
 
-![Group Policy Management console with domain controller policy](/img/operations-guide/_page_79_Picture_6.jpeg)
-
-![Screenshot of the Group Policy Management window showing the 'Default Domain Controllers Policy' section. The section includes a list of domains and a section for 'Security Fitness' with a 'Name' field and a 'Restricted' field.](/img/operations-guide/_page_79_Picture_6.jpeg)
+{/*![Group Policy Management console with domain controller policy](/img/operations-guide/_page_79_Picture_6.jpeg)*/}
 
 - 1) Select the domain of interest, e.g. cust1.env2, and navigate to **Default Domain Controllers Policy**. `<DOMAIN>->Domain Controllers->Default Domain Controllers Policy`
 - 1) Right click on **Default Domain Controllers Policy** and select **Edit**.
 
 The *Group Policy Management Editor* dialog displays.
 
-![Group Policy Management Editor navigation tree](/img/operations-guide/_page_80_Picture_2.jpeg)
+{/*![Group Policy Management Editor navigation tree](/img/operations-guide/_page_80_Picture_2.jpeg)*/}
 
 - 1) On the *Group Policy Management Editor* dialog, select **Computer Configuration->Policies->Windows Settings->Security Settings->Local Policies->Security Options**.
 - 1) In the Policy section, right click **Network security: LAN Manager authentication level** and select **Edit**. The Network: LAN Manager authentication level Properties dialog displays.
 
-![LAN Manager authentication policy settings](/img/operations-guide/_page_80_Picture_4.jpeg)
+{/*![LAN Manager authentication policy settings](/img/operations-guide/_page_80_Picture_4.jpeg)*/}
 
 - 1) In the **Define this policy setting** drop-down, select appropriate policy, click Apply, then click **OK**. **Note**: All policies except **Send NTLM2 response only. Refuse LM & NTLM** will function with SinglePoint® Studio.
 - 1) Exit the *Group Policy Management Editor* dialog and then exit the *Group Policy Management* dialog.
 - 1) Run **gpupdate /force** from the desktop.
 
-![Command prompt after running gpupdate](/img/operations-guide/_page_81_Picture_1.jpeg)
+{/*![Command prompt after running gpupdate](/img/operations-guide/_page_81_Picture_1.jpeg)*/}
 
 When the process is finished running, the changes have taken place.
 
@@ -342,7 +338,7 @@ When the process is finished running, the changes have taken place.
 
 1) Select **CIFS** from the **Clustering Share Type** drop-down list.
 
-![CIFS clustering settings in Studio](/img/operations-guide/_page_82_Picture_2.jpeg)
+{/*![CIFS clustering settings in Studio](/img/operations-guide/_page_82_Picture_2.jpeg)*/}
 
 - 1) Complete the following fields: • **Clustering Enabled** - Select this checkbox to enable ID Router clustering. This field can only be edited by super administrators
   - **Clustering Share Type** Select **CIFS** from the drop-down list • **Load balancer dns name** - Enter the dns name of the load balancer for ID Router clustering • **IP Address** - Enter the IP Address of the IP Address of CIFS server • **CIFS Share Name** - Enter the share name of the CIFS server • **CIFS Username** - Enter the CIFS username • **CIFS Password** - Enter the CIFS password •**Use Guest** - If guest accounts are allowed, check the **Use Guest** checkbox
@@ -355,7 +351,7 @@ To configure an ID Router for NFS clustering, follow the directions below.
 
 1) Select **NFS** from the **Clustering Share Type** drop-down list.
 
-![NFS clustering settings in Studio](/img/operations-guide/_page_83_Picture_1.jpeg)
+{/*![NFS clustering settings in Studio](/img/operations-guide/_page_83_Picture_1.jpeg)*/}
 
 - 1) Complete the following fields: • **Clustering Enabled -** This checkbox can only be edited by a super administrator • **Clustering Type** - Select **NFS** from the drop-down list • **Load balancer dns name** - Enter the dns name of the load balancer for the ID Router cluster • **IP Address** - Enter the IP Address for the NFS server •**Path** - Enter the path to the NFS server
 - 1) Click **Test** to ensure a connection can be made between SinglePoint® Studio and the ID Router.
@@ -376,21 +372,7 @@ The *Edit Profile* dialog displays.
 - 1) Select the **User Management** tab.
 - 1) The *User Management* dialog displays.
 
-![User Management Database Configuration settings](/img/operations-guide/_page_84_Picture_2.jpeg)
-
-![Screenshot of the User Management Database Configuration from the Edit Profile section of the User Management Database Configuration program.](/img/operations-guide/_page_84_Picture_2.jpeg)The screenshot shows the 'User Management Database Configuration' section of the User Management Database Configuration program. The top navigation bar is labeled 'Edit Profile'. Below it, the 'User Management Database Configuration' section is visible, with a 'User Management Enabled' icon checked. The configuration is as follows:
-
-- **Type:** NySQL (selected)
-- **Routing Interface:** Public (selected)
-- **Server:** 192.0.2.10 (selected)
-- **Port:** 2306
-- **Information Name:** Miniations (selected)
-- **Username:** admin (selected)
-- **Password:** `********` (masked)
-
-A green 'Test' icon is positioned below the configuration tabs.
-
-At the bottom of the screen, there are two control buttons: 'Save' (shown as a scroll icon) and 'Cancel' (shown as a closed icon).
+{/*![User Management Database Configuration settings](/img/operations-guide/_page_84_Picture_2.jpeg)*/}
 
 - 1) Complete the following fields: • **User Management Enabled** - Select this checkbox to activate User Management • **Type** - Select the database User Management wil use to store users • **Routing Interface** - Select the routing interface used on the Identity Router from the dropdown list • **Server** - Enter the IP of the server on which User Manager is installed • **Port** - enter the port use to connectd to User Manager
   - **Instance** Name enter the instance for User Manager
@@ -413,9 +395,7 @@ The Backup function for SFTP provides automated backups of keychain data and aud
 
 1) Select **Secure FTP** from the **Type** drop-down list.
 
-![Screenshot of the Edit Profile section of the Console showing a backup schedule for a house and a backup status section with text boxes for types and task configurations.](/img/operations-guide/_page_85_Picture_7.jpeg)The screenshot displays the **Edit Profile** section of the Console. A blue backup schedule is shown on the left with a small illustration of a house. The top bar contains the following tabs: **My Profile**, **My Company**, **Portal**, **Wireless Apps**, **EDI Clusters**, **User Manager**, **Backup**, **Restore**, **Audit Logging**, and **Author Security**. The backup schedule is divided into two sections: **Backup Schedule** and **Backup Location**. The **Backup Schedule** section includes a tab for **Type** with a selected **Sector: PTP** and fields for **Username**, **Password**, **Hostname**, **Port**, **Relative Path**, **Badius History Length**, and **Routing Interface**. The **Backup Location** section includes a tab for **Task Configurations** and a **Backup Status** section with a small illustration of a house.
-
-![SFTP backup schedule and backup location settings](/img/operations-guide/_page_85_Picture_7.jpeg)
+{/*![SFTP backup schedule and backup location settings](/img/operations-guide/_page_85_Picture_7.jpeg)*/}
 
 1) Complete the following fields:
 
@@ -437,9 +417,7 @@ The Backup function for Amazon EC2 provides automated backups of keychain data a
 
 1) Select **Amazon S3** from the **Type** drop-down list.
 
-![Screenshot of the Amazon S3 schedule section with a blue house icon and a backup schedule section with a blue house icon.](/img/operations-guide/_page_86_Picture_8.jpeg)The screenshot shows the Amazon S3 schedule section. On the left, there is a blue house icon. The top bar is divided into four sections: 'My Profile', 'My Company', 'Portal', 'Windows Arch...', 'IDR Clusters...', 'User Manag...', 'Backup', 'Restore', 'Assist Logging', and 'AuthN Source...'. The 'Backup Schedule' section on the left includes a blue house icon and a 'Traffic' checkbox. The 'Backup Alt' section on the right shows a blue house icon and a 'AM' checkbox. The 'Backup Location' section on the left includes a 'Type' button with a 'Amazon S3' checkbox. The 'Access Code' section on the right is a blue box. The 'Secret Key' section on the right is a blue box. The 'Bucket' section on the right is a blue box. The 'Rackup History Length' section on the right is a blue box. A blue button with a small icon is located below the 'Rackup History Length' box. The 'Backup Status' section on the left includes a blue house icon and a 'TAM Configuration' checkbox. At the bottom of the screen, there is a button titled 'Store' and a button titled 'Cancel'.
-
-![Amazon S3 backup configuration settings](/img/operations-guide/_page_86_Picture_8.jpeg)
+{/*![Amazon S3 backup configuration settings](/img/operations-guide/_page_86_Picture_8.jpeg)*/}
 
 - 1) Complete the following fields: • **Access Code** - Enter the access code supplied to you by Amazon
   - **Secret Key** Enter the secret key supplied to you by Amazon
@@ -450,9 +428,7 @@ The Backup function for Amazon EC2 provides automated backups of keychain data a
 
 1) Select **Local** from the **Type** drop-down list.
 
-![Screenshot of the Edit Profile interface showing a house icon and the 'Backup Schedule' section.](/img/operations-guide/_page_87_Picture_4.jpeg)The image shows the 'Edit Profile' interface for a house. The house icon is in the upper left corner. The 'Backup Schedule' section is visible, showing a 'Backup Now' button and a 'Backup At: 2:00' time tick button. The 'Type' icon is 'Local Disk'. The 'Backup History Length' icon is a square with a '3' in the center. The 'Test Configuration' icon is a green graphic. The 'Backup Status' section is at the bottom, showing a 'QAS RET' button and the text 'The requested operation was successful.'
-
-![Local disk backup schedule and status](/img/operations-guide/_page_87_Picture_4.jpeg)
+{/*![Local disk backup schedule and status](/img/operations-guide/_page_87_Picture_4.jpeg)*/}
 
 - 1) In the **Backup History Length** textfield, enter the maximum number of backups to keep.
 - 1) Click **Save** to persist the configuration.
@@ -466,9 +442,7 @@ The Restore function enables you to restore from a previous backup. This will re
 
 The *Backup Restore Points* dialog displays.
 
-![Available keychain restore points](/img/operations-guide/_page_88_Picture_1.jpeg)
-
-![Screenshot of the Edit Profile interface for a house. The interface is dark blue with a white background. At the top is a search button with a screenshot of a house. Below it is a section titled 'Edit Profile' with a button 'My Company' and a button 'Restore Points'. The 'My Company' button contains a screenshot of a house and the text 'Sat Aug 27 03:00:00 GNT-0600 2011'. The 'Restore Points' button contains a screenshot of a house and the text 'Fri Aug 26 02:00:00 GNT-0600 2011'. The 'User Manager' button contains a screenshot of a house and the text 'Thu Aug 25 03:00:00 GNT-0600 2011'. The 'Backup' button contains a screenshot of a house and the text 'Wed Aug 24 02:00:00 GNT-0600 2011'. The 'Restore' button contains a screenshot of a house and the text 'Mon Aug 22 03:00:00 GNT-0600 2011'. A 'Restore Status' button is located in the bottom center. A 'Cancel' button is at the bottom right.](/img/operations-guide/_page_88_Picture_1.jpeg)
+{/*![Available keychain restore points](/img/operations-guide/_page_88_Picture_1.jpeg)*/}
 
 - 1) Click the **Refresh** icon to get an up-to-date list of backup files, listed according to date.
 - 1) Click the **Restore** button that corresponds to the backup file from which you want to restore the keychain.
@@ -486,7 +460,7 @@ These instructions explain how to configure audit logging for your Identity Rout
 
 #### The *Audit Logging* dialog displays
 
-![Audit Logging configuration settings](/img/operations-guide/_page_89_Picture_1.jpeg)
+{/*![Audit Logging configuration settings](/img/operations-guide/_page_89_Picture_1.jpeg)*/}
 
 - 1) Configure Audit Logging by checking the boxes of the events to be logged: • **Audit Logging Enabled** - Check this box to enable the logging feature. Deselect this check box to hide the fields on the page • **User Events Enabled** - Check this box to log user events o **Authorization Request Events Enabled** - Check this box to log authorization request events (which are also user-related events, and therefore, affected by the above checkbox as well) • **System Event Enabled** - Check this box to log system-related events o **System Error Events Enabled** - Check this box to log system-errors events (which are also system-related events, and therefore affected by the above checkbox as well) • **Output Type** - Check this box to determine what method will be used to create logs o **File Only** - This option only stores log files to the symplified-audit.log on the Identity Router - This is the default option o **Syslog** - In addition to storing the symplified-audit.log file on the Identity Router, this option also stores log files to a Syslog server as configured in **Local Disk Backup** on page 78 on the Backup tab
 
@@ -516,7 +490,7 @@ The Authentication Sources feature enables the Administrator to determine which 
 
 The *AuthN Sources* dialog displays.
 
-![Authentication Sources list and ordering controls](/img/operations-guide/_page_91_Picture_2.jpeg)
+{/*![Authentication Sources list and ordering controls](/img/operations-guide/_page_91_Picture_2.jpeg)*/}
 
 - 1) Click the **Add** icon. The **AuthN Sources** dialog displays.
 - 1) Highlight an AuthN source and click the up or down arrow to position it in the desired order.

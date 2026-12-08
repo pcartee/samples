@@ -44,7 +44,7 @@ an attestation API key's value, which you can do only in the portal.
 
 1. View the API keys in the table.
 
-    ![TA Portal Admin API Keys page showing the table of admin API keys and available actions.](/img/howto-manage-admin-api-keys/admin-api-keys.png)
+    {/*![TA Portal Admin API Keys page showing the table of admin API keys and available actions.](/img/howto-manage-admin-api-keys/admin-api-keys.png)*/}
 
 ### Copy admin API keys {/*#admin-keys*/}
 
@@ -103,13 +103,13 @@ in the tenant organization.
 
 1. Select **Manage services**.
 
-    ![TA Portal Manage services page showing the Attestation API Keys section and the Add API Key button.](/img/cli/manage-services-page.png)
+    {/*![TA Portal Manage services page showing the Attestation API Keys section and the Add API Key button.](/img/cli/manage-services-page.png)*/}
 
 1. Select **ADD API KEY**.
 
     The **Add API key** page appears.
 
-    ![TA Portal Add API key page with fields for the key name and optional tags and policies.](/img/howto-manage-api-keys/add-api-key.png)
+    {/*![TA Portal Add API key page with fields for the key name and optional tags and policies.](/img/howto-manage-api-keys/add-api-key.png)*/}
 
 1. Enter a name for the API key. It must contain 3 to 64 characters.
    Use letters and numbers; spaces and special characters aren't
@@ -267,7 +267,7 @@ Use the TA Go client library to request an attestation token. This
 example assumes that you integrated the client, including the `go-sgx`
 module, with an SGX-enabled application.
 
-For more code samples, see the [TA client repository](https://github.com/ta-client-for-go/tree/main).
+For more code samples, see the [TA client repository](https://github.com/intel/trustauthority-client-for-go).
 
 1. Instantiate the client.
 
