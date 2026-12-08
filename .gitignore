@@ -8,3 +8,7 @@ build/
 .lycheecache
 .vale/styles/*
 !.vale/styles/Docs/
+
+# Python bytecode
+__pycache__/
+*.pyc

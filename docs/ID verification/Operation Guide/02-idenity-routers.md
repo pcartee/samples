@@ -151,7 +151,7 @@ These instructions explain how to configure your Identity Router.
 
 1. Complete the following Configuration fields:
 
-    - **Management Server IP Address** - Enter the IP address to which `vpn.symplified.net` resolves
+    - **Management Server IP Address** - Enter the IP address to which `vpn.example.com` resolves
     - **Controller URL** - Enter the web address the controller uses to communicate with cloud services.
 
 :::note
