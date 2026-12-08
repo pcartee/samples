@@ -77,7 +77,7 @@ Once you have created an Amazon Web Services account, you will need to create an
 
 | Created                                                | X.509 Certificate                                         | Status                      |
 |--------------------------------------------------------|-----------------------------------------------------------|-----------------------------|
-| December 30, 2010                                      | cert-RIENY3HQOXFKQT43ESK2AYDE7EMQ2FFK.pem<br />(Download) | Active<br />(Make Inactive) |
+| December 30, 2010                                      | cert-EXAMPLE.pem<br />(Download)                          | Active<br />(Make Inactive) |
 | Create a new Certificate   Upload Your Own Certificate |                                                           |                             |
 
 1) On the **X.509 Certificates** tab, click the **Create a new Certificate** link.
@@ -97,9 +97,9 @@ To ease the burden of creating an AMI, the engineering team has supplied a scrip
 
 **Note**: The creation of the AMI base image for an account needs to be done only once. The upload process is slow; however, the creation of a new AMI should be a very infrequent event.
 
-To get access to the helper scripts, please access the following directory on the build system: /data/alderaan/l0/EC2. This directory contains the script **create\_base\_centos\_ami.sh** which will be used to create an AMI. The variables of the script are defined at the top of the script. This script will create and upload the resulting AMI to the specified Amazon account.
+To get the helper scripts, go to the helper-scripts directory on the build system. This directory contains the **create\_base\_centos\_ami.sh** script, which creates an AMI and uploads it to the specified Amazon account. The script defines its variables at the top of the file.
 
-- 1) Download the script from the **/data/alderaan/l0/EC2** directory on the build system.
+- 1) Download the script from the helper-scripts directory on the build system.
 - 1) The **create\_base\_centos\_ami.sh** script must be edited before it is run. Copy the following information into the **create\_base\_centos\_ami.sh** script or a copy of the script that is to be used for the intended Amazon environment: • The AWS account number
   - The Access Key ID value
   - The Secret Access Key value
@@ -126,7 +126,7 @@ Once you have run the **create\_base\_centos\_ami.sh** script and the new AMI as
 
 ![Amazon EC2 console listing the uploaded Identity Router AMI](/img/operations-guide/_page_62_Picture_5.jpeg)
 
-![Screenshot of Amazon EC2 showing a comparison of Amazon Elastic Map Reduce and Amazon CloudFront with a comparison task titled 'Amazon Mashine Images'.](/img/operations-guide/_page_62_Picture_5.jpeg)The screenshot displays the Amazon EC2 system interface. The top section contains the 'Amazon Elastic Map Reduce' and 'Amazon CloudFront' buttons. The middle section is titled 'Amazon Mashine Images'. The left side bar is labeled 'Region: US Exec' and 'Instances: Spot Requests'. The right side bar shows a comparison task titled 'Amazon Mashine Images' with columns for 'AMI ID', 'Source', 'Owner', 'Visibility', and 'Status'. The 'AMI ID' is 'ami-01947888' and 'Source' is 'symplified/CentOS\_Base manifest.xml'. The 'Owner' is '936630126168' and 'Visibility' is 'Private'. The 'Status' is 'available'. The 'AMI' icon is yellow. The 'Bamfle Tasks' icon is green.
+![Amazon EC2 console showing the Amazon Machine Images list.](/img/operations-guide/_page_62_Picture_5.jpeg)The screenshot shows the Amazon EC2 console with **AMIs** selected in the left navigation and the region set to `US East`. The list shows one AMI owned by the account: AMI ID `ami-12345678`, source `CentOS_Base.manifest.xml`, owner `123456789012`, visibility **Private**, and status **available**.
 
 ## **About Your Uploaded AMI**
 

@@ -382,11 +382,11 @@ The *Edit Profile* dialog displays.
 
 - **Type:** NySQL (selected)
 - **Routing Interface:** Public (selected)
-- **Server:** 10.200.1.14:20 (selected)
+- **Server:** 192.0.2.10 (selected)
 - **Port:** 2306
 - **Information Name:** Miniations (selected)
-- **Username:** symplified (selected)
-- **Password:** secrets (selected)
+- **Username:** admin (selected)
+- **Password:** `********` (masked)
 
 A green 'Test' icon is positioned below the configuration tabs.
 
