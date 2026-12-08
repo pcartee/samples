@@ -6,14 +6,12 @@ The canonical site is https://pcartee.github.io/samples/. The homepage introduce
 
 ## Portfolio sections
 
-- [Capacity planning](https://pcartee.github.io/samples/Capacity%20planning/cloud-infrastructure-demand/): Cloud infrastructure demand planning, capacity approvals, forecasting, and supply buildout processes.
 - [Confidential Computing](https://pcartee.github.io/samples/Confidential%20Computing/Concepts/concept-attestation-overview/): Intel Trust Authority samples covering remote attestation, trusted execution environments, TPMs, APIs, CLI workflows, Kubernetes, integrations, and key brokering.
 - [Cybersecurity](https://pcartee.github.io/samples/Cybersecurity/cybersec-api-overview/): LogRhythm samples covering API references, authentication, installation, and disaster recovery.
 - [Identity verification](https://pcartee.github.io/samples/ID%20verification/Operation%20Guide/operations-guide/): Identity Router operations and administration, with a related [API reference](https://pcartee.github.io/samples/reference/identity-router-api/).
 
 ## Selected samples
 
-- [Cloud infrastructure demand planning](https://pcartee.github.io/samples/Capacity%20planning/cloud-infrastructure-demand/): Demand collection, forecasting cadence, validation, and publication.
 - [Remote attestation overview](https://pcartee.github.io/samples/Confidential%20Computing/Concepts/concept-attestation-overview/): Foundational concepts and the attestation workflow.
 - [User roles and API keys](https://pcartee.github.io/samples/Confidential%20Computing/Concepts/concept-user-roles-and-api-keys/): Trust Authority roles, permissions, and key management.
 - [API-key quickstart](https://pcartee.github.io/samples/Confidential%20Computing/Quickstart/tutorial-api-key/): Getting started with API-key configuration.
