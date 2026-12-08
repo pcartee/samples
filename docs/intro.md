@@ -10,9 +10,14 @@ slug: /
 
 Senior Technical Writer | Cybersecurity | Confidential Computing | Docs-as-Code | API/CLI Reference
 
-I have more than 15 years of experience documenting SaaS, enterprise, and user applications. This portfolio brings together work in cybersecurity, confidential computing, identity and access management, and machine learning. It includes API references, installation and operations guides, tutorials, and conceptual content.
-
-Most recently, at Intel, I documented Intel Trust Authority (TA), a remote attestation service for confidential computing. My work included API and CLI documentation, tutorials for trusted execution environments (TEEs), and guidance for Kubernetes, Helm, Istio, and zero-trust deployments.
+Senior technical writer with 15 years of experience documenting
+enterprise software for companies such as Workday, Intel, and Apple.
+Experienced with docs-as-code workflows, CI/CD pipelines, and Agile
+environments using Markdown, reStructuredText, GitHub, and Sphinx.
+Industry experience includes cybersecurity, machine learning platforms,
+and cloud infrastructure. Led cross-functional documentation projects,
+mentored technical writers, and translated complex technical concepts
+into clear documentation, release notes, and training guides.
 
 ## What I bring to your team
 
