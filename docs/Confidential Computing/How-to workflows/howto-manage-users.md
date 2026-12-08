@@ -32,7 +32,7 @@ To view the list of users:
 
 1. Select **Manage users**.
 
-   {/* ![The Manage users page showing a table of users with their email addresses, roles, statuses, and actions; an Invite a user button; and search filters for email, role, and status.](/img/howto-manage-users/view-users.png) */}
+   {/*![The Manage users page showing a table of users with their email addresses, roles, statuses, and actions; an Invite a user button; and search filters for email, role, and status.](/img/howto-manage-users/view-users.png)*/}
 
    The table lists each user, their role, and their status.
 
@@ -46,7 +46,7 @@ To create a user:
 
 1. Select **INVITE A USER**.
 
-   {/* ![The Invite a user page with fields for email address, role, and language, and Go back and Save buttons.](/img/howto-manage-users/invite-user.png) */}
+   {/*![The Invite a user page with fields for email address, role, and language, and Go back and Save buttons.](/img/howto-manage-users/invite-user.png)*/}
 
 1. Enter the user's email address.
 

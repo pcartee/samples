@@ -17,7 +17,7 @@ Application handlers enable Studio to interact with an application. Only the Han
 
 The *Handlers* dialog displays.
 
-{/* ![Handlers dialog with handler categories](/img/operations-guide/_page_48_Picture_7.jpeg) */}
+{/*![Handlers dialog with handler categories](/img/operations-guide/_page_48_Picture_7.jpeg)*/}
 
 Handlers are used for various operations in Studio. The tabs at the top of the *Handlers* dialog organize
 
@@ -27,9 +27,7 @@ the handlers into operational uses.
 
 The *Edit Customer Handler Filter* dialog displays.
 
-{/* ![Edit Customer Handler Filter dialog with customer access options](/img/operations-guide/_page_49_Picture_4.jpeg) */}
-
-{/* ![Screenshot of the 'Edit Customer Handler Filter' interface. The title bar at the top reads 'Edit Customer Handler Filter'. The section 'Configure Filter For Best' is above a section 'All Customers' and 'Restrict'. Below these are two boxes with checkboxes: 'MyCo' and 'TestCustomer'. Below the boxes are three buttons: 'Save', 'Certified', and 'Certified'.](/img/operations-guide/_page_49_Picture_4.jpeg) */}
+{/*![Edit Customer Handler Filter dialog with customer access options](/img/operations-guide/_page_49_Picture_4.jpeg)*/}
 
 1) Choose from the following:
 

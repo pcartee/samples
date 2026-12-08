@@ -200,7 +200,7 @@ sudo /usr/local/bin/k3s-uninstall.sh
    you want to expand.
    :::
 
-   {/* ![Terminal output from `vgdisplay` showing volume group allocation, including allocated and free physical extents.](/img/pkgsw/vgdisplay.png) */}
+   {/*![Terminal output from `vgdisplay` showing volume group allocation, including allocated and free physical extents.](/img/pkgsw/vgdisplay.png)*/}
 
 1. If `Free PE/Size` shows sufficient space, you can extend the logical
    volume. Run the following command:

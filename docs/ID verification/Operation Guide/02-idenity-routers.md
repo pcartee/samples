@@ -11,7 +11,7 @@ The *Identity Routers* page lists all  Identity Routers assigned to your organiz
 
 System Administrators manage Identity Routers. To view status, hover over an Identity router and select the expand icon.
 
-{/* ![Identity Routers page with router status indicators and action icons](/img/operations-guide/_page_4_Picture_3.jpeg) */}
+{/*![Identity Routers page with router status indicators and action icons](/img/operations-guide/_page_4_Picture_3.jpeg)*/}
 
 The table below describes each icon and its action.
 
@@ -42,13 +42,13 @@ Review the list below before you begin to ensure you have the information needed
 - The Activation Key for the Identity Router supplied by the Technical Operations Group
 
 1. Sign in to Studio as a System Administrator.
-1. Select the **Identity Routers** link.
+2. Select the **Identity Routers** link.
 
-1. Select the **New Identity Router** icon.{/* ![New Identity Router dialog with router configuration fields](/img/operations-guide/_page_6_Picture_0.jpeg) */}
+3. Select the **New Identity Router** icon.{/*![New Identity Router dialog with router configuration fields](/img/operations-guide/_page_6_Picture_0.jpeg)*/}
 
-    {/* ![Symplified Cloud ID Router interface showing the 'Configuration' and 'Status' tabs, and a 'ID Router Information' section with fields for Serial Number, Model, Activation Key, Status, Timeout (secs), and Customer.](/img/operations-guide/create-idr.png) */}
+    {/*![Symplified Cloud ID Router interface showing the 'Configuration' and 'Status' tabs, and a 'ID Router Information' section with fields for Serial Number, Model, Activation Key, Status, Timeout (secs), and Customer.](/img/operations-guide/create-idr.png)*/}
 
-1. Complete the following fields:
+4. Complete the following fields:
 
     - **Serial Number** - Enter the Identity Router serial number.
     - **Model** - Enter either "GT" or "GTX" depending on the model.
@@ -58,15 +58,15 @@ Review the list below before you begin to ensure you have the information needed
     - **Customer** - Select a customer to assign to the Identity Router from the drop-down list.
     - **Disable automatic software updates** - Select this option to turn off automatic updates.
 
-1. After you complete the fields, select **Save**.
+5. After you complete the fields, select **Save**.
 
-1. On the *Identity Routers* page, hover over the new **Identity Router** and select the **Test** icon. After it connects to Studio, the status icon turns green.
+6. On the *Identity Routers* page, hover over the new **Identity Router** and select the **Test** icon. After it connects to Studio, the status icon turns green.
 
 ## Identity Router Status
 
 Select a button on the **Status** tab to view specific information about the Identity Router:
 
-{/* ![Identity Router Status tab with system status charts](/img/operations-guide/_page_7_Figure_1.jpeg) */}
+{/*![Identity Router Status tab with system status charts](/img/operations-guide/_page_7_Figure_1.jpeg)*/}
 
 - **CPU** - CPU usage over the preceding ten minutes
 - **File System** - Used and available file system space where the Identity Router saves Keychain data. In a High Availability environment, it displays the cluster share status for this data.
@@ -83,7 +83,7 @@ Follow these instructions to configure Studio to recognize your firewall.
 1. Log in to Studio and select the Identity Routers link.
 1. Select the **Firewall** tab. The *Firewall* dialog displays.
 
-{/* ![Identity Router Firewall tab with firewall rule settings](/img/operations-guide/_page_8_Picture_1.jpeg) */}
+{/*![Identity Router Firewall tab with firewall rule settings](/img/operations-guide/_page_8_Picture_1.jpeg)*/}
 
 1. Select **Add** and complete the following fields:
 
@@ -101,7 +101,7 @@ Add static DNS entries in Studio. Studio writes the IP addresses and aliases to 
 1. Log in to Studio and select the **Identity Routers** link.
 1. Select the **Static DNS Entries** tab. The *Static DNS Entries* dialog displays.
 
-    {/* ![Identity Router interface showing the Static DNS Entries tab, IP Address and Aliases fields, and Save and Cancel buttons.](/img/operations-guide/_page_9_Picture_1.jpeg) */}
+    {/*![Identity Router interface showing the Static DNS Entries tab, IP Address and Aliases fields, and Save and Cancel buttons.](/img/operations-guide/_page_9_Picture_1.jpeg)*/}
 
 1. Complete the following fields:
 
@@ -119,7 +119,7 @@ These instructions explain how to configure your Identity Router.
 
     The *IDR Setup* page displays.
 
-    {/* ![Symplified IDR Setup interface with a blue background and a white sheet for IDR setup.](/img/operations-guide/idr-hardware.png) */}
+    {/*![Symplified IDR Setup interface with a blue background and a white sheet for IDR setup.](/img/operations-guide/idr-hardware.png)*/}
 
 ### Management Information
 
@@ -170,7 +170,7 @@ Follow these instructions to change the Identity Router's username and password.
 
 1. Select the **Change Password** link in the upper-right-hand corner of the *IDR Setup* page. The *Change Password* page displays.
 
-    {/* ![Identity Router Change Password form.](/img/operations-guide/_page_13_Picture_2.jpeg) */}
+    {/*![Identity Router Change Password form.](/img/operations-guide/_page_13_Picture_2.jpeg)*/}
 
 1. Complete the following fields:
 
@@ -187,7 +187,7 @@ Follow these instructions to upload your certificate to the Identity Router.
 
 1. Select the **Upload Certificate** link at the upper-right-hand corner of the page. The **Certificate Bundle Upload** page displays.
 
-    {/* ![Certificate Bundle Upload page](/img/operations-guide/_page_13_Picture_12.jpeg) */}
+    {/*![Certificate Bundle Upload page](/img/operations-guide/_page_13_Picture_12.jpeg)*/}
 
 1. Select **Browse** and then navigate to the directory in which the certificate is stored.
 1. Select the certificate and then select **Open**.

@@ -253,11 +253,11 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
     The account you enter must have the `sysadmin` role in SQL Server. To verify its permissions, connect to SQL Server Management Studio (SSMS). In Object Explorer, expand **Security > Logins**, select the user (or create one), and open **Properties**. Select **Server Roles** and verify that **sysadmin** is selected.
     :::
 
-    {/* ![DR Setup dialog for entering SQL Server system administrator credentials or selecting Windows Authentication](../../static/img/cybersec/replication-5.png) */}
+    {/*![DR Setup dialog for entering SQL Server system administrator credentials or selecting Windows Authentication](../../static/img/cybersec/replication-5.png)*/}
 
 1. Select **Primary**, then select **Next**.
 
-    {/* ![DR Setup dialog with Primary selected as the server role](../../static/img/cybersec/replication-6.png) */}
+    {/*![DR Setup dialog with Primary selected as the server role](../../static/img/cybersec/replication-6.png)*/}
 
 1. Under **Primary**, select the IP address for the Primary site. Use
     the drop-down arrow to select a discovered IP address.
@@ -269,7 +269,7 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
 
 1. Select **Next**.
 
-    {/* ![DR Setup dialog for selecting the Primary and Secondary replication IP addresses and ports](../../static/img/cybersec/replication-7.png) */}
+    {/*![DR Setup dialog for selecting the Primary and Secondary replication IP addresses and ports](../../static/img/cybersec/replication-7.png)*/}
 
 1. Select the databases to replicate at the Secondary site, then select
     **Next**. By default, you must select the **EMDB** (Platform Manager
@@ -280,7 +280,7 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
     The DR solution does not replicate LogRhythm Archives.
     :::
 
-    {/* ![DR Setup dialog for selecting the databases to protect, with EMDB selected](../../static/img/cybersec/replication-8.png) */}
+    {/*![DR Setup dialog for selecting the databases to protect, with EMDB selected](../../static/img/cybersec/replication-8.png)*/}
 
 1. Select a folder for temporarily storing the database backup, then
     select **Next**.
@@ -291,7 +291,7 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
     drive or external drive. To change your database selections, select
     **Back** to return to the previous screen.
 
-    {/* ![DR Setup dialog for choosing the temporary database backup location and displaying available free space](../../static/img/cybersec/replication-9.png) */}
+    {/*![DR Setup dialog for choosing the temporary database backup location and displaying available free space](../../static/img/cybersec/replication-9.png)*/}
 
 1. Select the desired Recovery Point Objective (RPO) in minutes. The
     RPO is the maximum tolerable period during which data from the
@@ -299,7 +299,7 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
     replication falls behind this limit, LogRhythm SIEM generates an
     alert. The default is 60 minutes.
 
-    {/* ![DR Setup dialog for selecting the Recovery Point Objective in minutes](../../static/img/cybersec/replication-10.png) */}
+    {/*![DR Setup dialog for selecting the Recovery Point Objective in minutes](../../static/img/cybersec/replication-10.png)*/}
 
 1. Select **Install** to back up the Platform Manager databases and install the DR solution on the Primary system.
 
@@ -311,7 +311,7 @@ Use only static IP addresses for the replication interface. Do not use DHCP.
 
 1. Keep this progress window open. You will return to it later, after completing the setup on the secondary Platform Manager.
 
-    {/* ![DR Setup progress window prompting the administrator to press Enter after setup completes on the Secondary system](../../static/img/cybersec/replication-11.png) */}
+    {/*![DR Setup progress window prompting the administrator to press Enter after setup completes on the Secondary system](../../static/img/cybersec/replication-11.png)*/}
 
 ### Transfer database files to the Secondary site
 
@@ -319,11 +319,11 @@ When the setup completes on the Primary system, copy the database backup files t
 
 1. Open the folder where the backup files are stored on the Primary system.
 
-1. Select and copy all the database files and the **logins** file.
+2. Select and copy all the database files and the **logins** file.
 
-    {/* ![File browser showing the database backup files and logins file to copy to the Secondary system](../../static/img/cybersec/replication-12.png) */}
+    {/*![File browser showing the database backup files and logins file to copy to the Secondary system](../../static/img/cybersec/replication-12.png)*/}
 
-1. Access the Secondary Platform Manager server and paste the files into
+3. Access the Secondary Platform Manager server and paste the files into
     a folder. You will load the files from this folder when you
     configure the Secondary Platform Manager.
 
@@ -351,7 +351,7 @@ To configure the Secondary site:
     If you leave this setting at **Primary**, DR Setup will fail. Rerun DR Setup on the Secondary system and select **Secondary**.
     :::
 
-    {/* ![DR Setup dialog with Secondary selected as the server role](../../static/img/cybersec/replication-13.png) */}
+    {/*![DR Setup dialog with Secondary selected as the server role](../../static/img/cybersec/replication-13.png)*/}
 
 1. Under **Primary**, enter the Primary site's IP address. Make sure
     the Primary port number matches the one you selected during Primary
@@ -360,12 +360,12 @@ To configure the Secondary site:
     address. Make sure the Secondary port number matches the one you
     selected during Primary site configuration. Then select **Next**.
 
-    {/* ![DR Setup dialog for entering the Primary replication address and selecting the Secondary address and ports](../../static/img/cybersec/replication-14.png) */}
+    {/*![DR Setup dialog for entering the Primary replication address and selecting the Secondary address and ports](../../static/img/cybersec/replication-14.png)*/}
 
 1. Select the folder where you copied the Platform Manager databases,
     then select **Next**.
 
-    {/* ![DR Setup dialog for selecting the folder containing the copied Platform Manager databases](../../static/img/cybersec/replication-15.png) */}
+    {/*![DR Setup dialog for selecting the folder containing the copied Platform Manager databases](../../static/img/cybersec/replication-15.png)*/}
 
 1. Select the desired Recovery Point Objective (RPO) in minutes for the
     Secondary Platform Manager. The default is 60 minutes. This value
@@ -374,11 +374,11 @@ To configure the Secondary site:
 
 1. Select **Install**.
 
-    {/* ![DR Setup dialog for setting the Recovery Point Objective on the Secondary site, with the Install button](../../static/img/cybersec/replication-16.png) */}
+    {/*![DR Setup dialog for setting the Recovery Point Objective on the Secondary site, with the Install button](../../static/img/cybersec/replication-16.png)*/}
 
 1. When the **Step complete** message appears, press **Enter** to exit.
 
-    {/* ![DR Setup dialog showing that the Secondary-site installation step is complete](../../static/img/cybersec/replication-17.png) */}
+    {/*![DR Setup dialog showing that the Secondary-site installation step is complete](../../static/img/cybersec/replication-17.png)*/}
 
     You are now done with setup on the Secondary site.
 
@@ -401,11 +401,11 @@ After completing the setup on the Secondary site, follow these steps:
     If setup fails, check the log files in the **Logs** subdirectory.
     :::
 
-    {/* ![DR Setup console prompting the administrator to press Enter after setup completes on the Secondary system](../../static/img/cybersec/replication-18.png) */}
+    {/*![DR Setup console prompting the administrator to press Enter after setup completes on the Secondary system](../../static/img/cybersec/replication-18.png)*/}
 
     When the "DR Setup Complete" message appears, you are finished with the DR configuration.
 
-    {/* ![DR Setup window displaying the completion message](../../static/img/cybersec/replication-19.png) */}
+    {/*![DR Setup window displaying the completion message](../../static/img/cybersec/replication-19.png)*/}
 
 1. If desired, remove the backup files you created on both the Primary
     and Secondary Platform Managers. These files are no longer needed.
@@ -431,11 +431,11 @@ you must first register the LogRhythm databases.
 
 1. Select **Action > Register Mirrored Database**.
 
-    {/* ![Database Mirroring Monitor Action menu with Register Mirrored Database selected](../../static/img/cybersec/replication-20.png) */}
+    {/*![Database Mirroring Monitor Action menu with Register Mirrored Database selected](../../static/img/cybersec/replication-20.png)*/}
 
 1. In the Register Mirrored Database dialog, select **Connect**.
 
-    {/* ![Register Mirrored Database dialog with the Connect button](../../static/img/cybersec/replication-21.png) */}
+    {/*![Register Mirrored Database dialog with the Connect button](../../static/img/cybersec/replication-21.png)*/}
 
 1. Enter credentials for the SQL Server administrator, then select
     **Connect**.
@@ -444,7 +444,7 @@ you must first register the LogRhythm databases.
     all databases. Select the **Show the Manage Server Connections**
     check box, then select **OK**.
 
-    {/* ![Register Mirrored Database dialog with the database selections and Manage Server Connections option](../../static/img/cybersec/replication-22.png) */}
+    {/*![Register Mirrored Database dialog with the database selections and Manage Server Connections option](../../static/img/cybersec/replication-22.png)*/}
 
 1. At the next prompt about Server Instance Connections, select
     **OK** again.
@@ -452,11 +452,11 @@ you must first register the LogRhythm databases.
 1. In the Database Mirroring Monitor panel, select the plus sign to
     expand the list of mirrored databases.
 
-    {/* ![Database Mirroring Monitor with the database tree collapsed and its expand control visible](../../static/img/cybersec/replicatio-23.png) */}
+    {/*![Database Mirroring Monitor with the database tree collapsed and its expand control visible](../../static/img/cybersec/replicatio-23.png)*/}
 
     The LogRhythm databases now appear in Database Mirroring Monitor.
 
-    {/* ![Database Mirroring Monitor showing the registered LogRhythm databases](../../static/img/cybersec/replication-24.png) */}
+    {/*![Database Mirroring Monitor showing the registered LogRhythm databases](../../static/img/cybersec/replication-24.png)*/}
 
 1. Go to the Secondary Platform Manager and follow the previous steps
     to register the mirrored databases.
@@ -466,7 +466,7 @@ you must first register the LogRhythm databases.
     about Database Mirroring Monitor, see the *LogRhythm Disaster
     Recovery Administration Guide*.
 
-    {/* ![Database Mirroring Monitor showing the status of a selected mirrored database](../../static/img/cybersec/replication-25.png) */}
+    {/*![Database Mirroring Monitor showing the status of a selected mirrored database](../../static/img/cybersec/replication-25.png)*/}
 
 1. Install DX on both the Primary and Secondary machines.
 
@@ -482,7 +482,7 @@ you must first register the LogRhythm databases.
     Recovery Administration Guide*.
     :::
 
-    {/* ![DR Control console showing mirrored database synchronization status and failover options](../../static/img/cybersec/replication-26.png) */}
+    {/*![DR Control console showing mirrored database synchronization status and failover options](../../static/img/cybersec/replication-26.png)*/}
 
 ## Test the Disaster Recovery solution
 
@@ -503,7 +503,7 @@ replication interface.
 
 1. Right-click the active node and select **Create Resource Hierarchy**.
 
-    {/* ![LifeKeeper context menu for the active node, with Create Resource Hierarchy available](../../static/img/cybersec/replication-27.png) */}
+    {/*![LifeKeeper context menu for the active node, with Create Resource Hierarchy available](../../static/img/cybersec/replication-27.png)*/}
 
 1. Follow the wizard steps:
 
@@ -535,7 +535,7 @@ replication interface.
 1. Right-click the SQL resource and select **Add Dependency**. Add the
     new resource as a dependency for the SQL resource.
 
-    {/* ![LifeKeeper context menu for the SQL resource, with Add Dependency available](../../static/img/cybersec/replication-28.png) */}
+    {/*![LifeKeeper context menu for the SQL resource, with Add Dependency available](../../static/img/cybersec/replication-28.png)*/}
 
 1. Follow the wizard steps. Select the new IP resource as the **Child
     Resource** and accept the defaults for the remaining settings.

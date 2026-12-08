@@ -73,7 +73,7 @@ Once you have created an Amazon Web Services account, you will need to create an
 
 1) Scroll down and select the **X.509 Certificates** tab.
 
-{/* ![Screenshot of the Access Credentials page showing the X.509 certificates section. It includes a list of credentials and a 'Create a new Certificate' button.](/img/operations-guide/_page_62_Picture_2.jpeg)The screenshot displays the 'Access Credentials' section of the Access Credentials page. It includes a list of credentials and a 'Create a new Certificate' button. */}
+{/*![AWS Access Credentials page with the X.509 Certificates tab](/img/operations-guide/_page_62_Picture_2.jpeg)*/}
 
 | Created                                                | X.509 Certificate                                         | Status                      |
 |--------------------------------------------------------|-----------------------------------------------------------|-----------------------------|
@@ -86,7 +86,7 @@ Once you have created an Amazon Web Services account, you will need to create an
 
 The **X.509 Certificate Created** dialog displays.
 
-{/* ![Screenshot of the X.509 Certificate Created from the X.509 Certificate Created program.](/img/operations-guide/_page_53_Picture_10.jpeg)This image shows the X.509 Certificate Created from the X.509 Certificate Created program. It is a screenshot of the program interface. At the top is a bar with the text 'X509 Certificate Created'. Below this is a section titled 'You have successfully created a new X.509 Certificate.' This section contains a link to 'Please download your Private Key file now.' This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled 'Download Private Key File'. This section contains a link to 'IMPORTANT: You should store your Private Key file in a secure location.' This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled 'Your Private Key is secret, and should be known only by you.' This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled 'Please download your certificate file.' This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled 'Close'. */}
+{/*![X.509 Certificate Created dialog with private key and certificate download links](/img/operations-guide/_page_53_Picture_10.jpeg)*/}
 
 - 1) Click the **Download Private Key File** button to download the X.509 private key.
 - 1) Click **Download x.509 Certificate** button to download the X.509 certificate.
@@ -117,16 +117,12 @@ Once you have run the **create\_base\_centos\_ami.sh** script and the new AMI as
 
 - 1) Click the **Sign in to the AWS Management Console** link at the top of the *Amazon Web Services* page.
 
-{/* ![AWS Access Credentials page with X.509 certificate options](/img/operations-guide/_page_62_Picture_2.jpeg) */}
-
-{/* ![Amazon webservices logo and service buttons for AWS, Products, Developers, Community, Support, and Account.](/img/operations-guide/_page_62_Picture_2.jpeg) */}
+{/*![AWS Access Credentials page with X.509 certificate options](/img/operations-guide/_page_62_Picture_2.jpeg)*/}
 
 - 1) Enter your login credentials to enter the console. The *Amazon EC2* page displays.
 - 1) To view the newly uploaded AMI, click the **AMIs** link.
 
-{/* ![Amazon EC2 console listing the uploaded Identity Router AMI](/img/operations-guide/_page_62_Picture_5.jpeg) */}
-
-{/* ![Amazon EC2 console showing the Amazon Machine Images list.](/img/operations-guide/_page_62_Picture_5.jpeg)The screenshot shows the Amazon EC2 console with **AMIs** selected in the left navigation and the region set to `US East`. The list shows one AMI owned by the account: AMI ID `ami-12345678`, source `CentOS_Base.manifest.xml`, owner `123456789012`, visibility **Private**, and status **available**. */}
+{/*![Amazon EC2 console listing the uploaded Identity Router AMI](/img/operations-guide/_page_62_Picture_5.jpeg)*/}
 
 The uploaded AMI appears in the list with a status of **available**.
 

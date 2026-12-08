@@ -28,7 +28,7 @@ Only super administrators and system administrators can perform this task.
 
     The *New Administrator* dialog opens.
 
-    {/* ![New Administrator dialog with account configuration fields](/img/operations-guide/_page_16_Picture_2.jpeg) */}
+    {/*![New Administrator dialog with account configuration fields](/img/operations-guide/_page_16_Picture_2.jpeg)*/}
 
 1. Complete the following fields:
 
@@ -49,6 +49,6 @@ Only super administrators and system administrators can perform this task.
 
 The Advanced tab lets you associate an administrator with the customer they manage.
 
-{/* ![Advanced tab showing Studio API and customer association settings](/img/operations-guide/_page_17_Picture_2.jpeg) */}
+{/*![Advanced tab showing Studio API and customer association settings](/img/operations-guide/_page_17_Picture_2.jpeg)*/}
 
 1. Optionally select the Enable Studio API checkbox to activate the Account Identifier and Shared Secret fields.
