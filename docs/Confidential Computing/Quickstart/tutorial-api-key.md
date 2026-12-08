@@ -267,7 +267,7 @@ Use the TA Go client library to request an attestation token. This
 example assumes that you integrated the client, including the `go-sgx`
 module, with an SGX-enabled application.
 
-For more code samples, see the [TA client repository](https://github.com/ta-client-for-go/tree/main).
+For more code samples, see the [TA client repository](https://github.com/intel/trustauthority-client-for-go).
 
 1. Instantiate the client.
 
