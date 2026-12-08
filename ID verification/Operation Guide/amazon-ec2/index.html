@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Amazon EC2 Identity Router deployment | Paul Cartee&#x27;s Writing Samples</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://pcartee.github.io/samples/img/trust.png"><meta data-rh="true" name="twitter:image" content="https://pcartee.github.io/samples/img/trust.png"><meta data-rh="true" property="og:url" content="https://pcartee.github.io/samples/ID verification/Operation Guide/amazon-ec2/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Amazon EC2 Identity Router deployment | Paul Cartee&#x27;s Writing Samples"><meta data-rh="true" name="description" content="Deploy Identity Routers on Amazon Web Services (AWS) Elastic Compute Cloud (EC2), including AWS account and X.509 certificate setup, security groups, Elastic IP addresses, key pairs, EC2 instances, Amazon Machine Images (AMIs), regional deployment, and access through the AWS Management Console. The guide covers creating and uploading a CentOS-based Identity Router AMI and provisioning Identity Router instances in an AWS environment."><meta data-rh="true" property="og:description" content="Deploy Identity Routers on Amazon Web Services (AWS) Elastic Compute Cloud (EC2), including AWS account and X.509 certificate setup, security groups, Elastic IP addresses, key pairs, EC2 instances, Amazon Machine Images (AMIs), regional deployment, and access through the AWS Management Console. The guide covers creating and uploading a CentOS-based Identity Router AMI and provisioning Identity Router instances in an AWS environment."><link data-rh="true" rel="icon" href="/samples/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://pcartee.github.io/samples/ID verification/Operation Guide/amazon-ec2/"><link data-rh="true" rel="alternate" href="https://pcartee.github.io/samples/ID verification/Operation Guide/amazon-ec2/" hreflang="en"><link data-rh="true" rel="alternate" href="https://pcartee.github.io/samples/ID verification/Operation Guide/amazon-ec2/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Amazon EC2 Identity Router deployment","item":"https://pcartee.github.io/samples/ID verification/Operation Guide/amazon-ec2"}]}</script><link rel="stylesheet" href="/samples/assets/css/styles.10324353.css">
-<script src="/samples/assets/js/runtime~main.493d9c9b.js" defer="defer"></script>
+<script src="/samples/assets/js/runtime~main.5154c5c2.js" defer="defer"></script>
 <script src="/samples/assets/js/main.77e5515a.js" defer="defer"></script>
 </head>
 <body>
@@ -66,14 +66,14 @@
 <ol>
 <li class="">Scroll down and select the <strong>X.509 Certificates</strong> tab.</li>
 </ol>
-<p><img decoding="async" loading="lazy" alt="Screenshot of the Access Credentials page showing the X.509 certificates section. It includes a list of credentials and a &amp;#39;Create a new Certificate&amp;#39; button." src="/samples/assets/images/_page_62_Picture_2-ca9abaf562f817142b5dc7d1cf5c762f.jpeg" width="1064" height="167" class="img_ev3q">The screenshot displays the &#x27;Access Credentials&#x27; section of the Access Credentials page. It includes a list of credentials and a &#x27;Create a new Certificate&#x27; button.</p>
+<!-- -->
 <table><thead><tr><th>Created</th><th>X.509 Certificate</th><th>Status</th></tr></thead><tbody><tr><td>December 30, 2010</td><td>cert-EXAMPLE.pem<br>(Download)</td><td>Active<br>(Make Inactive)</td></tr><tr><td>Create a new Certificate   Upload Your Own Certificate</td><td></td><td></td></tr></tbody></table>
 <ol>
 <li class="">On the <strong>X.509 Certificates</strong> tab, click the <strong>Create a new Certificate</strong> link.</li>
 </ol>
 <p><strong>Note</strong>: There can only be two X.509 certificates associated to your account. If you already have two X.509 certificates, you will not see the <strong>Create a Certificate</strong> link.</p>
 <p>The <strong>X.509 Certificate Created</strong> dialog displays.</p>
-<p><img decoding="async" loading="lazy" alt="Screenshot of the X.509 Certificate Created from the X.509 Certificate Created program." src="/samples/assets/images/_page_53_Picture_10-62a5908e97d8e01d1a6400304b883476.jpeg" width="1063" height="650" class="img_ev3q">This image shows the X.509 Certificate Created from the X.509 Certificate Created program. It is a screenshot of the program interface. At the top is a bar with the text &#x27;X509 Certificate Created&#x27;. Below this is a section titled &#x27;You have successfully created a new X.509 Certificate.&#x27; This section contains a link to &#x27;Please download your Private Key file now.&#x27; This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled &#x27;Download Private Key File&#x27;. This section contains a link to &#x27;IMPORTANT: You should store your Private Key file in a secure location.&#x27; This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled &#x27;Your Private Key is secret, and should be known only by you.&#x27; This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled &#x27;Please download your certificate file.&#x27; This link provides a page where the private key file can be downloaded from the X.509 Certificate Created program. Below the link is a section titled &#x27;Close&#x27;.</p>
+<!-- -->
 <ul>
 <li class="">
 <ol>
@@ -126,8 +126,7 @@
 </ol>
 </li>
 </ul>
-<p><img decoding="async" loading="lazy" alt="AWS Access Credentials page with X.509 certificate options" src="/samples/assets/images/_page_62_Picture_2-ca9abaf562f817142b5dc7d1cf5c762f.jpeg" width="1064" height="167" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="Amazon webservices logo and service buttons for AWS, Products, Developers, Community, Support, and Account." src="/samples/assets/images/_page_62_Picture_2-ca9abaf562f817142b5dc7d1cf5c762f.jpeg" width="1064" height="167" class="img_ev3q"></p>
+<!-- -->
 <ul>
 <li class="">
 <ol>
@@ -140,8 +139,8 @@
 </ol>
 </li>
 </ul>
-<p><img decoding="async" loading="lazy" alt="Amazon EC2 console listing the uploaded Identity Router AMI" src="/samples/assets/images/_page_62_Picture_5-481b3b89bf2624593f63461ec6b8a97f.jpeg" width="1198" height="333" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="Amazon EC2 console showing the Amazon Machine Images list." src="/samples/assets/images/_page_62_Picture_5-481b3b89bf2624593f63461ec6b8a97f.jpeg" width="1198" height="333" class="img_ev3q">The screenshot shows the Amazon EC2 console with <strong>AMIs</strong> selected in the left navigation and the region set to <code>US East</code>. The list shows one AMI owned by the account: AMI ID <code>ami-12345678</code>, source <code>CentOS_Base.manifest.xml</code>, owner <code>123456789012</code>, visibility <strong>Private</strong>, and status <strong>available</strong>.</p>
+<!-- -->
+<p>The uploaded AMI appears in the list with a status of <strong>available</strong>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="about-your-uploaded-ami"><strong>About Your Uploaded AMI</strong><a href="#about-your-uploaded-ami" class="hash-link" aria-label="Direct link to about-your-uploaded-ami" title="Direct link to about-your-uploaded-ami" translate="no">​</a></h2>
 <p>When an AMI is uploaded, there are some things you should be aware of:</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-ami-and-your-account"><strong>The AMI and Your Account</strong><a href="#the-ami-and-your-account" class="hash-link" aria-label="Direct link to the-ami-and-your-account" title="Direct link to the-ami-and-your-account" translate="no">​</a></h2>
